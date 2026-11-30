@@ -3499,26 +3499,10 @@ export const POPULAR_CONVERTER_SLUGS = [
 ];
 
 export function getConverterSeoTitle(converter: ConverterPageConfig): string {
-  if (converter.slug === 'kanal-to-marla') {
-    return converter.seoTitle;
-  }
-  const fromUnit = UNITS[converter.fromUnitId];
-  const toUnit = UNITS[converter.toUnitId];
-  const unitA = fromUnit?.pluralName || converter.title.replace(/\s+Converter.*$/i, '');
-  const unitB = toUnit?.pluralName || '';
-  const pairLabel = unitB ? `${unitA} to ${unitB}` : unitA;
-  return `${pairLabel} Converter – Free Online Calculator & Chart | UnitSwift`;
+  return converter.seoTitle;
 }
 
 export function getConverterSeoDescription(converter: ConverterPageConfig): string {
-  if (converter.slug === 'kanal-to-marla') {
-    return converter.seoDescription;
-  }
-  const fromUnit = UNITS[converter.fromUnitId];
-  const toUnit = UNITS[converter.toUnitId];
-  const unitA = fromUnit?.pluralName || converter.shortTitle;
-  const unitB = toUnit?.pluralName || '';
-  const pairLabel = unitB ? `${unitA} to ${unitB}` : unitA;
-  return `Convert ${pairLabel} instantly with our free online calculator. Includes exact conversion formula, quick reference table, and accurate results.`;
+  return converter.seoDescription;
 }
 

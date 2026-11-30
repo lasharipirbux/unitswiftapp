@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CONVERTERS } from '../src/data/converters';
+import { CATEGORIES, CONVERTERS } from '../src/data/converters';
 
 export const BASE_URL = 'https://unitswift.org';
 
@@ -109,10 +109,74 @@ export function writeSitemapFile(rootDir = path.resolve(path.dirname(fileURLToPa
 
 export function writeRobotsFile(rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')): string {
   const robotsPath = path.join(rootDir, 'public', 'robots.txt');
-  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
+  const robotsTxt = `User-agent: *\nAllow: /\nSitemap: ${BASE_URL}/sitemap.xml\n`;
   fs.mkdirSync(path.dirname(robotsPath), { recursive: true });
   fs.writeFileSync(robotsPath, robotsTxt, 'utf8');
   return robotsPath;
+}
+
+export function generateLlmsTxt(): string {
+  const popularSlugs = new Set([
+    'kg-to-pounds',
+    'pounds-to-kg',
+    'inch-to-cm',
+    'cm-to-inch',
+    'miles-to-km',
+    'km-to-miles',
+    'celsius-to-fahrenheit',
+    'fahrenheit-to-celsius',
+    'marla-to-sqft',
+    'sqft-to-marla',
+    'kanal-to-marla',
+    'tola-to-gram',
+    'seer-to-kg',
+    'maund-to-kg',
+    'gaz-to-feet',
+    'mb-to-gb',
+  ]);
+
+  const popularConverters = CONVERTERS.filter((c) => c.popular || popularSlugs.has(c.slug));
+
+  const lines: string[] = [
+    '# UnitSwift',
+    '',
+    `> UnitSwift (${BASE_URL}) is a free, fast, browser-based online unit converter offering ${CONVERTERS.length} dedicated calculators across weight, length, temperature, volume, speed, area, Pakistani local units, digital data, pressure, and time, plus Bulk CSV conversion with zero sign-up and zero tracking.`,
+    '',
+    '## Main Pages',
+    '',
+    `- [Home](${BASE_URL}/): Browse and search all ${CONVERTERS.length} unit converters on UnitSwift.`,
+    `- [Bulk Unit Converter (CSV)](${BASE_URL}/bulk-converter): Upload CSV or paste multiple values to batch-convert units in your browser.`,
+    `- [About UnitSwift](${BASE_URL}/about): Learn about UnitSwift, built by Naseeb with instant client-side math.`,
+    `- [Contact UnitSwift](${BASE_URL}/contact): Report a conversion issue or request a new unit converter.`,
+    `- [Privacy Policy](${BASE_URL}/privacy-policy): Plain-English privacy policy explaining browser-based calculations.`,
+    `- [Terms of Service](${BASE_URL}/terms): Terms of service for using UnitSwift calculators.`,
+    `- [Disclaimer](${BASE_URL}/disclaimer): Informational accuracy and regional unit variation disclaimer.`,
+    '',
+    '## Popular Calculators',
+    '',
+    ...popularConverters.map(
+      (c) => `- [${c.title}](${BASE_URL}/${c.slug}): Formula: ${c.formulaText}.`
+    ),
+  ];
+
+  for (const category of CATEGORIES) {
+    const items = CONVERTERS.filter((c) => c.category === category.id);
+    if (items.length === 0) continue;
+    lines.push('', `## ${category.name} Converters`, '');
+    for (const c of items) {
+      lines.push(`- [${c.title}](${BASE_URL}/${c.slug}): Formula: ${c.formulaText}.`);
+    }
+  }
+
+  lines.push('');
+  return lines.join('\n');
+}
+
+export function writeLlmsTxtFile(rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')): string {
+  const llmsPath = path.join(rootDir, 'public', 'llms.txt');
+  fs.mkdirSync(path.dirname(llmsPath), { recursive: true });
+  fs.writeFileSync(llmsPath, generateLlmsTxt(), 'utf8');
+  return llmsPath;
 }
 
 const isDirectExecution =
@@ -124,7 +188,8 @@ const isDirectExecution =
 if (isDirectExecution) {
   const result = writeSitemapFile();
   writeRobotsFile();
+  writeLlmsTxtFile();
   console.log(
-    `Generated sitemap.xml with ${result.totalUrls} URLs (${result.converterCount} converters + 6 static pages + home, lastmod ${result.lastmod})`
+    `Generated sitemap.xml (${result.totalUrls} URLs: ${result.converterCount} converters + 6 static pages + home, lastmod ${result.lastmod}), robots.txt, and llms.txt`
   );
 }

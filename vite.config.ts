@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { writeSitemapFile } from './scripts/generate-sitemap';
+import { writeLlmsTxtFile, writeRobotsFile, writeSitemapFile } from './scripts/generate-sitemap';
 import { injectRouteMeta, prerenderAllRouteHtml } from './scripts/seo-meta';
 
 function autoSeoAndSitemapPlugin(): Plugin {
@@ -10,9 +10,13 @@ function autoSeoAndSitemapPlugin(): Plugin {
     name: 'unitswift-auto-seo-sitemap',
     buildStart() {
       writeSitemapFile(__dirname);
+      writeRobotsFile(__dirname);
+      writeLlmsTxtFile(__dirname);
     },
     configureServer() {
       writeSitemapFile(__dirname);
+      writeRobotsFile(__dirname);
+      writeLlmsTxtFile(__dirname);
     },
     transformIndexHtml(html, ctx) {
       const reqPath = ctx.originalUrl || '/';

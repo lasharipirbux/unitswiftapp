@@ -16,7 +16,7 @@ function assertExists(filePath, label) {
 }
 
 function ensureRobotsTxt() {
-  const expected = `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
+  const expected = `User-agent: *\nAllow: /\nSitemap: ${BASE_URL}/sitemap.xml\n`;
   for (const dir of [PUBLIC_DIR, DIST_DIR]) {
     const robotsPath = path.join(dir, 'robots.txt');
     fs.mkdirSync(dir, { recursive: true });
@@ -94,6 +94,7 @@ function verifyAndFinalizeRouteHtml(htmlPath, canonicalUrl) {
 
   return {
     title: titleMatch[1].trim(),
+    description: descMatch[1].trim(),
     canonicalUrl,
   };
 }
@@ -104,11 +105,13 @@ function main() {
 
   ensureNoConflictingRedirects();
   ensureRobotsTxt();
+  assertExists(path.join(DIST_DIR, 'llms.txt'), 'dist/llms.txt');
 
   const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
   const urls = parseSitemapUrls(sitemapPath);
 
   const seenTitles = new Map();
+  const seenDescriptions = new Map();
   let verifiedCount = 0;
 
   for (const url of urls) {
@@ -125,11 +128,17 @@ function main() {
       }
     }
 
-    const { title } = verifyAndFinalizeRouteHtml(targetHtmlPath, url);
+    const { title, description } = verifyAndFinalizeRouteHtml(targetHtmlPath, url);
     if (seenTitles.has(title)) {
       throw new Error(`Duplicate <title> "${title}" found on ${url} and ${seenTitles.get(title)}`);
     }
+    if (seenDescriptions.has(description)) {
+      throw new Error(
+        `Duplicate meta description "${description}" found on ${url} and ${seenDescriptions.get(description)}`
+      );
+    }
     seenTitles.set(title, url);
+    seenDescriptions.set(description, url);
     verifiedCount++;
   }
 
