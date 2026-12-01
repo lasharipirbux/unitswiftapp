@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES, CONVERTERS } from '../src/data/converters';
+import { CATEGORY_PAGES } from '../src/data/categoryPages';
 
 export const BASE_URL = 'https://unitswift.org';
 
@@ -49,6 +50,11 @@ export function buildSitemapEntries(lastmod = getTodayDateString()): SitemapEntr
 
   // Home page
   addEntry('/', 'weekly', '1.0');
+
+  // 4 Category pages
+  for (const categoryPage of CATEGORY_PAGES) {
+    addEntry(`/${categoryPage.slug}`, 'weekly', '0.9');
+  }
 
   // All converter pages generated automatically from the live CONVERTERS registry
   for (const converter of CONVERTERS) {
@@ -152,6 +158,12 @@ export function generateLlmsTxt(): string {
     `- [Terms of Service](${BASE_URL}/terms): Terms of service for using UnitSwift calculators.`,
     `- [Disclaimer](${BASE_URL}/disclaimer): Informational accuracy and regional unit variation disclaimer.`,
     '',
+    '## Category Pages',
+    '',
+    ...CATEGORY_PAGES.map(
+      (cat) => `- [${cat.name}](${BASE_URL}/${cat.slug}): ${cat.shortLabel}.`
+    ),
+    '',
     '## Popular Calculators',
     '',
     ...popularConverters.map(
@@ -190,6 +202,6 @@ if (isDirectExecution) {
   writeRobotsFile();
   writeLlmsTxtFile();
   console.log(
-    `Generated sitemap.xml (${result.totalUrls} URLs: ${result.converterCount} converters + 6 static pages + home, lastmod ${result.lastmod}), robots.txt, and llms.txt`
+    `Generated sitemap.xml (${result.totalUrls} URLs: 1 home + ${CATEGORY_PAGES.length} category pages + ${result.converterCount} converters + 6 static pages, lastmod ${result.lastmod}), robots.txt, and llms.txt`
   );
 }

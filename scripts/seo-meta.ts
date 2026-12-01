@@ -3,9 +3,12 @@ import path from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { CATEGORIES, CONVERTERS, findConverterBySlug, getConverterSeoTitle, getConverterSeoDescription } from '../src/data/converters';
+import { CATEGORY_PAGES, findCategoryPageBySlug, getCategoryPageForConverter } from '../src/data/categoryPages';
+import { SITE_PAGES_SEO } from '../src/data/siteSeo';
 import { RICH_CONVERTER_CONTENT } from '../src/data/richConverterContent';
 import { Layout } from '../src/components/Layout';
 import { HomePage } from '../src/pages/HomePage';
+import { CategoryPage } from '../src/pages/CategoryPage';
 import { ConverterPage } from '../src/pages/ConverterPage';
 import { BulkConverterPage } from '../src/pages/BulkConverterPage';
 import {
@@ -63,24 +66,40 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
 
   if (currentPath === '/') {
     return {
-      title: `UnitSwift – ${CONVERTERS.length} Free Online Unit Converters & Pakistani Land/Weight Calculators`,
-      description: `Convert weight, length, area, temperature, data, and Pakistani local units (Marla, Kanal, Tola, Seer, Maund, Gaz) instantly. ${CONVERTERS.length} free, fast, client-side converters with Bulk CSV support.`,
+      title: SITE_PAGES_SEO['/'].title,
+      description: SITE_PAGES_SEO['/'].description,
       canonicalUrl: `${BASE_URL}/`,
     };
   }
 
   const slug = currentPath.slice(1);
+  const categoryPage = findCategoryPageBySlug(slug);
+  if (categoryPage) {
+    return {
+      title: categoryPage.seoTitle,
+      description: categoryPage.seoDescription,
+      canonicalUrl: `${BASE_URL}/${categoryPage.slug}`,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: categoryPage.heading, path: `/${categoryPage.slug}` },
+      ],
+    };
+  }
+
   const converter = findConverterBySlug(slug);
   if (converter) {
     const rich = RICH_CONVERTER_CONTENT[converter.slug];
     const categoryObj = CATEGORIES.find((c) => c.id === converter.category);
+    const parentCategoryPage = getCategoryPageForConverter(converter);
     return {
       title: getConverterSeoTitle(converter),
       description: getConverterSeoDescription(converter),
       canonicalUrl: `${BASE_URL}/${converter.slug}`,
       breadcrumbs: [
         { name: 'Home', path: '/' },
-        { name: categoryObj?.name || converter.category, path: `/#category-${converter.category}` },
+        parentCategoryPage
+          ? { name: parentCategoryPage.name, path: `/${parentCategoryPage.slug}` }
+          : { name: categoryObj?.name || converter.category, path: `/#category-${converter.category}` },
         { name: converter.shortTitle, path: `/${converter.slug}` },
       ],
       faqs: rich?.faqs,
@@ -89,9 +108,8 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
 
   if (currentPath === '/bulk-converter') {
     return {
-      title: 'Bulk Unit Converter (CSV) – Convert Many Values at Once | UnitSwift',
-      description:
-        'Convert many unit values at once with UnitSwift Bulk Converter. Upload a CSV file or paste numbers for any unit pair and download the result CSV in your browser.',
+      title: SITE_PAGES_SEO['/bulk-converter'].title,
+      description: SITE_PAGES_SEO['/bulk-converter'].description,
       canonicalUrl: `${BASE_URL}/bulk-converter`,
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -102,8 +120,8 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
 
   if (currentPath === '/about') {
     return {
-      title: 'About UnitSwift – Free Unit Converter Built by Naseeb',
-      description: `UnitSwift is a free unit converter with ${CONVERTERS.length} calculators built by Naseeb, offering instant browser conversions with no sign-up and no personal tracking.`,
+      title: SITE_PAGES_SEO['/about'].title,
+      description: SITE_PAGES_SEO['/about'].description,
       canonicalUrl: `${BASE_URL}/about`,
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -114,9 +132,8 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
 
   if (currentPath === '/contact') {
     return {
-      title: 'Contact UnitSwift – Report an Issue or Request a Unit',
-      description:
-        'Found a wrong conversion value or want a new converter added to UnitSwift? Write to us directly by email to share feedback or unit requests.',
+      title: SITE_PAGES_SEO['/contact'].title,
+      description: SITE_PAGES_SEO['/contact'].description,
       canonicalUrl: `${BASE_URL}/contact`,
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -127,9 +144,8 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
 
   if (currentPath === '/privacy-policy') {
     return {
-      title: 'Privacy Policy – UnitSwift Free Online Unit Converter',
-      description:
-        'Read the UnitSwift Privacy Policy. We do not collect personal data, all calculations happen in your browser, and future analytics or ads may use cookies.',
+      title: SITE_PAGES_SEO['/privacy-policy'].title,
+      description: SITE_PAGES_SEO['/privacy-policy'].description,
       canonicalUrl: `${BASE_URL}/privacy-policy`,
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -140,8 +156,8 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
 
   if (currentPath === '/terms') {
     return {
-      title: 'Terms of Service – UnitSwift Free Online Unit Converter',
-      description: `Read the UnitSwift Terms of Service for using our ${CONVERTERS.length} free browser-based unit conversion calculators.`,
+      title: SITE_PAGES_SEO['/terms'].title,
+      description: SITE_PAGES_SEO['/terms'].description,
       canonicalUrl: `${BASE_URL}/terms`,
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -152,8 +168,8 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
 
   if (currentPath === '/disclaimer') {
     return {
-      title: 'Disclaimer – UnitSwift Free Online Unit Converter',
-      description: `Read the UnitSwift Disclaimer regarding informational calculations, regional unit variations like Marla and Tola, and reference accuracy.`,
+      title: SITE_PAGES_SEO['/disclaimer'].title,
+      description: SITE_PAGES_SEO['/disclaimer'].description,
       canonicalUrl: `${BASE_URL}/disclaimer`,
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -176,11 +192,17 @@ export function renderRouteBodyHtml(rawPath: string): string {
   const noopToggleTheme = () => {};
 
   const slug = currentPath.slice(1);
+  const activeCategoryPage = findCategoryPageBySlug(slug);
   const activeConverter = findConverterBySlug(slug);
 
   let pageNode: React.ReactNode;
   if (currentPath === '/') {
     pageNode = React.createElement(HomePage, { navigate: noopNavigate });
+  } else if (activeCategoryPage) {
+    pageNode = React.createElement(CategoryPage, {
+      categoryPage: activeCategoryPage,
+      navigate: noopNavigate,
+    });
   } else if (activeConverter) {
     pageNode = React.createElement(ConverterPage, {
       converter: activeConverter,
@@ -375,6 +397,7 @@ export function prerenderAllRouteHtml(distDir: string): number {
   fs.writeFileSync(baseHtmlPath, injectRouteMeta(baseHtml, '/', true), 'utf8');
 
   const routePaths = [
+    ...CATEGORY_PAGES.map((c) => `/${c.slug}`),
     ...CONVERTERS.map((c) => `/${c.slug}`),
     '/bulk-converter',
     '/about',

@@ -12,6 +12,13 @@
 - [Terms of Service](https://unitswift.org/terms): Terms of service for using UnitSwift calculators.
 - [Disclaimer](https://unitswift.org/disclaimer): Informational accuracy and regional unit variation disclaimer.
 
+## Category Pages
+
+- [Land Converters](https://unitswift.org/land-converters): Marla, Kanal, Gaz, Acre, Sq Ft, Sq Meter.
+- [Gold and Weight Converters](https://unitswift.org/gold-and-weight-converters): Tola, Masha, Ratti, Grams, Kg, Pounds, Maund.
+- [Length Converters](https://unitswift.org/length-converters): Feet, Meters, Inches, CM, Miles, Yards.
+- [Temperature Converters](https://unitswift.org/temperature-converters): Celsius, Fahrenheit, Kelvin.
+
 ## Popular Calculators
 
 - [Kilograms to Pounds Converter](https://unitswift.org/kg-to-pounds): Formula: pounds = kilograms × 2.20462262.

@@ -87,14 +87,37 @@ function verifyAndFinalizeRouteHtml(htmlPath, canonicalUrl) {
     throw new Error(`Missing title or meta description in ${htmlPath}`);
   }
 
+  const decodeEntities = (str) =>
+    str
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>');
+
+  const decodedTitle = decodeEntities(titleMatch[1].trim());
+  const decodedDesc = decodeEntities(descMatch[1].trim());
+
+  if (decodedTitle.length >= 60) {
+    throw new Error(`Title >= 60 chars (${decodedTitle.length}) in ${htmlPath}: "${decodedTitle}"`);
+  }
+  if (decodedDesc.length < 120 || decodedDesc.length > 155) {
+    throw new Error(
+      `Meta description length ${decodedDesc.length} outside 120-155 in ${htmlPath}: "${decodedDesc}"`
+    );
+  }
+  if (/noindex/i.test(html)) {
+    throw new Error(`Unexpected noindex directive found in ${htmlPath}`);
+  }
+
   const rootMatch = html.match(/<div id="root">([\s\S]*)<\/div>\s*<\/body>/i);
   if (!rootMatch || rootMatch[1].trim().length < 200 || !/<h1\b/i.test(rootMatch[1])) {
     throw new Error(`Missing semantic pre-rendered #root content (with <h1>) in ${htmlPath}`);
   }
 
   return {
-    title: titleMatch[1].trim(),
-    description: descMatch[1].trim(),
+    title: decodedTitle,
+    description: decodedDesc,
     canonicalUrl,
   };
 }

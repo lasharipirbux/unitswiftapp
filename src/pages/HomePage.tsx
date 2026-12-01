@@ -21,6 +21,7 @@ import {
   UNITS,
   CategoryId,
 } from '../data/converters';
+import { CATEGORY_PAGES, CategoryPageIconKey } from '../data/categoryPages';
 import { LogoMark } from '../components/LogoMark';
 
 interface HomePageProps {
@@ -38,6 +39,13 @@ const CATEGORY_ICONS: Record<CategoryId, React.ComponentType<{ className?: strin
   data: HardDrive,
   pressure: Activity,
   time: Clock,
+};
+
+const CATEGORY_PAGE_ICONS: Record<CategoryPageIconKey, React.ComponentType<{ className?: string }>> = {
+  land: Landmark,
+  weight: Scale,
+  length: Ruler,
+  temperature: Thermometer,
 };
 
 export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
@@ -183,8 +191,53 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </div>
       </section>
 
-      {/* BELOW THE QUICK-FILTER CHIPS: MOST POPULAR ROW OF 4 ICON TILES + ALL CONVERTERS GROUPED BY CATEGORY */}
+      {/* BELOW THE QUICK-FILTER CHIPS: CATEGORY PAGES + MOST POPULAR + ALL CONVERTERS GROUPED BY CATEGORY */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-16" id="converters-directory">
+        {/* CATEGORY PAGES */}
+        <div className="space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1F2A44] dark:text-white">
+            Browse by Category
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {CATEGORY_PAGES.map((catPage) => {
+              const CatIcon = CATEGORY_PAGE_ICONS[catPage.iconKey];
+              return (
+                <a
+                  key={catPage.slug}
+                  href={`/${catPage.slug}`}
+                  onClick={(e) => handleCardClick(e, catPage.slug)}
+                  className="group flex flex-col justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 hover:border-[#F2C94C] dark:hover:border-[#F2C94C] transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F6FF] dark:bg-[#1E2D4A] text-[#1F2A44] dark:text-[#F2C94C] flex items-center justify-center shrink-0">
+                      <CatIcon aria-hidden="true" className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-semibold font-mono-tabular text-[#1F2A44]/65 dark:text-slate-300">
+                      {catPage.converterSlugs.length} tools
+                    </span>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 min-w-0">
+                      <span className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-white truncate">
+                        {catPage.name}
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="w-4 h-4 text-[#1F2A44] dark:text-slate-300 group-hover:translate-x-1 transition-transform shrink-0"
+                      />
+                    </div>
+                    <p className="text-xs text-[#1F2A44]/70 dark:text-slate-300 line-clamp-2">
+                      {catPage.shortLabel}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
         {/* MOST POPULAR ROW OF 4 ICON TILES */}
         <div className="space-y-5">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1F2A44] dark:text-white">

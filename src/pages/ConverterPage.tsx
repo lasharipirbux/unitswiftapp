@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
+  ArrowLeft,
   ArrowLeftRight,
   Copy,
   Check,
@@ -12,6 +13,7 @@ import {
   findConverterBySlug,
   formatConvertedNumber,
 } from '../data/converters';
+import { getCategoryPageForConverter } from '../data/categoryPages';
 import { RICH_CONVERTER_CONTENT } from '../data/richConverterContent';
 import {
   RelatedConverters,
@@ -20,6 +22,7 @@ import {
 } from '../components/RelatedConverters';
 import { PopularPakistaniConverters } from '../components/PopularPakistaniConverters';
 import { BulkConvertTool } from '../components/BulkConvertTool';
+import { ContentSection } from '../components/ContentSection';
 
 interface ConverterPageProps {
   converter: ConverterPageConfig;
@@ -130,6 +133,10 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
     return CATEGORIES.find((c) => c.id === converter.category);
   }, [converter.category]);
 
+  const categoryPage = useMemo(() => {
+    return getCategoryPageForConverter(converter);
+  }, [converter]);
+
   const reverseConverter = useMemo(() => getReverseConverter(converter), [converter]);
   const contextualLinks = useMemo(
     () => getRelatedConvertersForPage(converter).slice(0, 3),
@@ -164,39 +171,60 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
-      {/* Page Header: Small Breadcrumb Above Heading + H1 + Description */}
+      {/* Page Header: Small Back to Category + Breadcrumb Above Heading + H1 + Description */}
       <header className="space-y-3 max-w-3xl">
-        {/* Small Breadcrumb: "Home > Weight > kg to pounds" where each part is a link */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#1F2A44] dark:text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <a
-            href="/"
-            onClick={(e) => handleLinkClick(e, '/')}
-            className="text-[#2D3E63] dark:text-slate-300 hover:text-[#1F2A44] dark:hover:text-[#F2C94C] hover:underline underline-offset-4 transition-colors"
+            href={categoryPage ? `/${categoryPage.slug}` : `/#category-${converter.category}`}
+            onClick={(e) =>
+              categoryPage
+                ? handleLinkClick(e, `/${categoryPage.slug}`)
+                : handleLinkClick(e, '/', `category-${converter.category}`)
+            }
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D3E63] dark:text-[#F2C94C] hover:underline underline-offset-4 transition-colors"
           >
-            Home
+            <ArrowLeft aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              Back to {categoryPage ? categoryPage.name : `${categoryInfo?.name || converter.category} Converters`}
+            </span>
           </a>
-          <span aria-hidden="true" className="text-[#1F2A44]/50 dark:text-slate-400">
-            &gt;
-          </span>
-          <a
-            href={`/#category-${converter.category}`}
-            onClick={(e) => handleLinkClick(e, '/', `category-${converter.category}`)}
-            className="text-[#2D3E63] dark:text-slate-300 hover:text-[#1F2A44] dark:hover:text-[#F2C94C] hover:underline underline-offset-4 transition-colors"
-          >
-            {categoryInfo?.name || converter.category}
-          </a>
-          <span aria-hidden="true" className="text-[#1F2A44]/50 dark:text-slate-400">
-            &gt;
-          </span>
-          <a
-            href={`/${converter.slug}`}
-            aria-current="page"
-            onClick={(e) => handleLinkClick(e, `/${converter.slug}`)}
-            className="font-semibold text-[#1F2A44] dark:text-white hover:underline underline-offset-4 transition-colors"
-          >
-            {converter.shortTitle}
-          </a>
-        </nav>
+
+          {/* Small Breadcrumb: "Home > Category > converter" where each part is a link */}
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#1F2A44] dark:text-slate-300">
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
+              className="text-[#2D3E63] dark:text-slate-300 hover:text-[#1F2A44] dark:hover:text-[#F2C94C] hover:underline underline-offset-4 transition-colors"
+            >
+              Home
+            </a>
+            <span aria-hidden="true" className="text-[#1F2A44]/50 dark:text-slate-400">
+              &gt;
+            </span>
+            <a
+              href={categoryPage ? `/${categoryPage.slug}` : `/#category-${converter.category}`}
+              onClick={(e) =>
+                categoryPage
+                  ? handleLinkClick(e, `/${categoryPage.slug}`)
+                  : handleLinkClick(e, '/', `category-${converter.category}`)
+              }
+              className="text-[#2D3E63] dark:text-slate-300 hover:text-[#1F2A44] dark:hover:text-[#F2C94C] hover:underline underline-offset-4 transition-colors"
+            >
+              {categoryPage ? categoryPage.name : categoryInfo?.name || converter.category}
+            </a>
+            <span aria-hidden="true" className="text-[#1F2A44]/50 dark:text-slate-400">
+              &gt;
+            </span>
+            <a
+              href={`/${converter.slug}`}
+              aria-current="page"
+              onClick={(e) => handleLinkClick(e, `/${converter.slug}`)}
+              className="font-semibold text-[#1F2A44] dark:text-white hover:underline underline-offset-4 transition-colors"
+            >
+              {converter.shortTitle}
+            </a>
+          </nav>
+        </div>
 
         <div className="flex items-center gap-2 text-xs text-[#1F2A44]/65 dark:text-[#F2C94C] font-mono-tabular">
           <span>{categoryInfo?.name} Conversion</span>
@@ -449,6 +477,9 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
           defaultOpen={false}
         />
       )}
+
+      {/* Reusable ContentSection block below the calculator */}
+      <ContentSection converter={converter} />
 
       {converter.slug === 'marla-to-sqft' ? (() => {
         const rich = RICH_CONVERTER_CONTENT['marla-to-sqft'];

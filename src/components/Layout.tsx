@@ -1,7 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sun, Moon, Menu, X, ChevronDown, ArrowRight, ArrowUp, Download } from 'lucide-react';
 import { CONVERTERS, CATEGORIES, CategoryId } from '../data/converters';
+import { CATEGORY_PAGES, CategoryPageConfig } from '../data/categoryPages';
 import { LogoMark } from './LogoMark';
+
+const CATEGORY_TO_PAGE_MAP: Partial<Record<CategoryId, CategoryPageConfig>> = {
+  area: CATEGORY_PAGES[0],
+  local: CATEGORY_PAGES[0],
+  weight: CATEGORY_PAGES[1],
+  length: CATEGORY_PAGES[2],
+  temperature: CATEGORY_PAGES[3],
+};
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -194,20 +203,28 @@ export const Layout: React.FC<LayoutProps> = ({
           >
             {CATEGORIES.map((cat) => {
               const isOpen = activeDesktopCategory === cat.id;
+              const mappedPage = CATEGORY_TO_PAGE_MAP[cat.id];
+              const isCurrentCategoryPage = Boolean(mappedPage && currentPath === `/${mappedPage.slug}`);
               return (
                 <a
                   key={cat.id}
-                  href={`/#category-${cat.id}`}
+                  href={mappedPage ? `/${mappedPage.slug}` : `/#category-${cat.id}`}
                   aria-expanded={isOpen}
                   aria-haspopup="true"
                   onMouseEnter={() => handleDesktopCategoryMouseEnter(cat.id)}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
-                    handleDesktopCategoryClick(cat.id);
+                    if (mappedPage) {
+                      clearCloseTimer();
+                      setActiveDesktopCategory(null);
+                      navigate(`/${mappedPage.slug}`);
+                    } else {
+                      handleDesktopCategoryClick(cat.id);
+                    }
                   }}
                   className={`inline-flex items-center gap-0.5 px-1 xl:px-2 py-2 rounded-lg text-xs xl:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    isOpen
+                    isOpen || isCurrentCategoryPage
                       ? 'bg-[#F1F5F9] dark:bg-white/10 text-[#1F2A44] dark:text-[#F2C94C]'
                       : 'text-[#1F2A44] dark:text-slate-200 hover:bg-[#F8FAFC] dark:hover:bg-white/5'
                   }`}
@@ -323,9 +340,21 @@ export const Layout: React.FC<LayoutProps> = ({
                     {activeCategoryObj.description}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#1F2A44] dark:text-slate-300 font-mono-tabular shrink-0">
-                  {activeCategoryConverters.length} {activeCategoryConverters.length === 1 ? 'calculator' : 'calculators'}
-                </span>
+                <div className="flex items-center gap-3 shrink-0">
+                  {activeDesktopCategory && CATEGORY_TO_PAGE_MAP[activeDesktopCategory] && (
+                    <a
+                      href={`/${CATEGORY_TO_PAGE_MAP[activeDesktopCategory]!.slug}`}
+                      onClick={(e) => handleLinkClick(e, `/${CATEGORY_TO_PAGE_MAP[activeDesktopCategory]!.slug}`)}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#1F2A44] dark:text-[#F2C94C] hover:underline underline-offset-4"
+                    >
+                      <span>View {CATEGORY_TO_PAGE_MAP[activeDesktopCategory]!.name}</span>
+                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  <span className="text-xs font-semibold text-[#1F2A44] dark:text-slate-300 font-mono-tabular shrink-0">
+                    {activeCategoryConverters.length} {activeCategoryConverters.length === 1 ? 'calculator' : 'calculators'}
+                  </span>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -350,12 +379,61 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
         )}
 
+        {/* Slim Main Menu Category Page Strip (always visible in DOM for users and search crawlers) */}
+        <nav
+          aria-label="Featured Category Pages"
+          className="border-t border-[#E2E8F0] dark:border-white/10 bg-[#F8FAFC] dark:bg-[#151F33]/60"
+        >
+          <div className="max-w-[1280px] mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-xs">
+            <span className="font-bold text-[#1F2A44]/70 dark:text-slate-300 shrink-0">
+              Categories:
+            </span>
+            {CATEGORY_PAGES.map((catPage) => {
+              const isActive = currentPath === `/${catPage.slug}`;
+              return (
+                <a
+                  key={catPage.slug}
+                  href={`/${catPage.slug}`}
+                  onClick={(e) => handleLinkClick(e, `/${catPage.slug}`)}
+                  className={`px-2.5 py-1 rounded-lg font-semibold transition-colors shrink-0 ${
+                    isActive
+                      ? 'bg-[#F2C94C] text-[#1F2A44]'
+                      : 'text-[#1F2A44] dark:text-slate-200 hover:bg-[#E2E8F0]/60 dark:hover:bg-white/10'
+                  }`}
+                >
+                  {catPage.name}
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+
         {/* Mobile & Tablet (<1024px) Full-Width Expandable Category Menu */}
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile Unit Categories"
             className="lg:hidden w-full bg-white dark:bg-[#0F1626] border-t border-[#E2E8F0] dark:border-white/10 max-h-[80vh] overflow-y-auto"
           >
+            <div className="px-4 sm:px-6 py-3 bg-[#F8FAFC] dark:bg-[#151F33] border-b border-[#1F2A44]/10 dark:border-white/10 space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#1F2A44]/70 dark:text-slate-300">
+                Category Pages
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {CATEGORY_PAGES.map((catPage) => (
+                  <a
+                    key={catPage.slug}
+                    href={`/${catPage.slug}`}
+                    onClick={(e) => handleLinkClick(e, `/${catPage.slug}`)}
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0F1626] border border-[#1F2A44]/15 dark:border-white/15 hover:border-[#F2C94C] transition-colors"
+                  >
+                    <span className="text-sm font-semibold text-[#1F2A44] dark:text-white">
+                      {catPage.name}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="w-4 h-4 text-[#1F2A44] dark:text-slate-300 shrink-0" />
+                  </a>
+                ))}
+              </div>
+            </div>
             <div className="divide-y divide-[#1F2A44]/10 dark:divide-white/10">
               {CATEGORIES.map((cat) => {
                 const isExpanded = mobileExpandedCategory === cat.id;
@@ -461,6 +539,17 @@ export const Layout: React.FC<LayoutProps> = ({
                     Home
                   </a>
                 </li>
+                {CATEGORY_PAGES.map((catPage) => (
+                  <li key={catPage.slug}>
+                    <a
+                      href={`/${catPage.slug}`}
+                      onClick={(e) => handleLinkClick(e, `/${catPage.slug}`)}
+                      className="text-[#D1D5DB] hover:text-[#38BDF8] hover:underline underline-offset-4 transition-colors inline-block py-0.5"
+                    >
+                      {catPage.name}
+                    </a>
+                  </li>
+                ))}
                 <li>
                   <a
                     href="/bulk-converter"
