@@ -185,9 +185,14 @@ export function generateLlmsTxt(): string {
 }
 
 export function writeLlmsTxtFile(rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')): string {
+  const content = generateLlmsTxt();
   const llmsPath = path.join(rootDir, 'public', 'llms.txt');
   fs.mkdirSync(path.dirname(llmsPath), { recursive: true });
-  fs.writeFileSync(llmsPath, generateLlmsTxt(), 'utf8');
+  fs.writeFileSync(llmsPath, content, 'utf8');
+
+  const wellKnownLlmsPath = path.join(rootDir, 'public', '.well-known', 'llms.txt');
+  fs.mkdirSync(path.dirname(wellKnownLlmsPath), { recursive: true });
+  fs.writeFileSync(wellKnownLlmsPath, content, 'utf8');
   return llmsPath;
 }
 

@@ -1,139 +1,226 @@
 # UnitSwift
 
-> UnitSwift is a free, fast, client-side online unit converter offering 105 dedicated calculators across weight, length, temperature, volume, speed, area, local units, and data with no sign-up and no tracking.
+> UnitSwift (https://unitswift.org) is a free, fast, browser-based online unit converter offering 157 dedicated calculators across weight, length, temperature, volume, speed, area, Pakistani local units, digital data, pressure, and time, plus Bulk CSV conversion with zero sign-up and zero tracking.
+
+## Main Pages
+
+- [Home](https://unitswift.org/): Browse and search all 157 unit converters on UnitSwift.
+- [Bulk Unit Converter (CSV)](https://unitswift.org/bulk-converter): Upload CSV or paste multiple values to batch-convert units in your browser.
+- [About UnitSwift](https://unitswift.org/about): Learn about UnitSwift, built by Naseeb with instant client-side math.
+- [Contact UnitSwift](https://unitswift.org/contact): Report a conversion issue or request a new unit converter.
+- [Privacy Policy](https://unitswift.org/privacy-policy): Plain-English privacy policy explaining browser-based calculations.
+- [Terms of Service](https://unitswift.org/terms): Terms of service for using UnitSwift calculators.
+- [Disclaimer](https://unitswift.org/disclaimer): Informational accuracy and regional unit variation disclaimer.
+
+## Category Pages
+
+- [Land Converters](https://unitswift.org/land-converters): Marla, Kanal, Gaz, Acre, Sq Ft, Sq Meter.
+- [Gold and Weight Converters](https://unitswift.org/gold-and-weight-converters): Tola, Masha, Ratti, Grams, Kg, Pounds, Maund.
+- [Length Converters](https://unitswift.org/length-converters): Feet, Meters, Inches, CM, Miles, Yards.
+- [Temperature Converters](https://unitswift.org/temperature-converters): Celsius, Fahrenheit, Kelvin.
+
+## Popular Calculators
+
+- [Kilograms to Pounds Converter](https://unitswift.org/kg-to-pounds): Formula: pounds = kilograms × 2.20462262.
+- [Pounds to Kilograms Converter](https://unitswift.org/pounds-to-kg): Formula: kilograms = pounds × 0.45359237.
+- [Inches to Centimeters Converter](https://unitswift.org/inch-to-cm): Formula: centimeters = inches × 2.54.
+- [Centimeters to Inches Converter](https://unitswift.org/cm-to-inch): Formula: inches = centimeters ÷ 2.54.
+- [Miles to Kilometers Converter](https://unitswift.org/miles-to-km): Formula: kilometers = miles × 1.609344.
+- [Kilometers to Miles Converter](https://unitswift.org/km-to-miles): Formula: miles = kilometers × 0.62137119.
+- [Celsius to Fahrenheit Converter](https://unitswift.org/celsius-to-fahrenheit): Formula: °F = (°C × 1.8) + 32.
+- [Fahrenheit to Celsius Converter](https://unitswift.org/fahrenheit-to-celsius): Formula: °C = (°F − 32) ÷ 1.8.
+- [Marla to Square Feet Converter (Pakistan 272.25 Sq Ft)](https://unitswift.org/marla-to-sqft): Formula: sq ft = marla × 272.25.
+- [Square Feet to Marla Converter](https://unitswift.org/sqft-to-marla): Formula: marla = sq ft ÷ 272.25.
+- [Kanal to Marla Calculator Pakistan](https://unitswift.org/kanal-to-marla): Formula: marla = kanal × 20.
+- [Tola to Gram Gold Weight Converter Pakistan](https://unitswift.org/tola-to-gram): Formula: grams = tola × 11.6638.
+- [Seer to Kilograms Calculator Pakistan (1 Seer = 1 Kg)](https://unitswift.org/seer-to-kg): Formula: kilograms = seer × 1.
+- [MB to GB Converter (Megabytes to Gigabytes)](https://unitswift.org/mb-to-gb): Formula: GB = MB ÷ 1,024.
+- [Gaz to Feet Land Converter Pakistan (1 Gaz = 3 Feet)](https://unitswift.org/gaz-to-feet): Formula: feet = gaz × 3.
+- [Maund to Kilograms Converter Pakistan (1 Maund = 40 Kg)](https://unitswift.org/maund-to-kg): Formula: kilograms = maund × 40.
 
 ## Weight Converters
 
-- [Kilograms to Pounds Converter (kg to lb)](https://unitswift.org/kg-to-pounds): Convert kilograms to pounds using pounds = kilograms × 2.20462262.
-- [Pounds to Kilograms Converter (lb to kg)](https://unitswift.org/pounds-to-kg): Convert pounds to kilograms using kilograms = pounds × 0.45359237.
-- [Grams to Ounces Converter (g to oz)](https://unitswift.org/gram-to-ounce): Convert grams to ounces using ounces = grams ÷ 28.3495231.
-- [Ounces to Grams Converter (oz to g)](https://unitswift.org/ounce-to-gram): Convert ounces to grams using grams = ounces × 28.3495231.
-- [Kilograms to Grams Converter (kg to g)](https://unitswift.org/kg-to-gram): Convert kilograms to grams using grams = kilograms × 1,000.
-- [Grams to Kilograms Converter (g to kg)](https://unitswift.org/gram-to-kg): Convert grams to kilograms using kilograms = grams ÷ 1,000.
-- [Pounds to Ounces Converter (lb to oz)](https://unitswift.org/pounds-to-ounce): Convert pounds to ounces using ounces = pounds × 16.
-- [Ounces to Pounds Converter (oz to lb)](https://unitswift.org/ounce-to-pounds): Convert ounces to pounds using pounds = ounces ÷ 16.
-- [Kilograms to Ounces Converter (kg to oz)](https://unitswift.org/kg-to-ounce): Convert kilograms to ounces using ounces = kilograms × 35.2739619.
-- [Pounds to Grams Converter (lb to g)](https://unitswift.org/pounds-to-grams): Convert pounds to grams using grams = pounds × 453.59237.
-- [Grams to Pounds Converter (g to lb)](https://unitswift.org/gram-to-pounds): Convert grams to pounds using pounds = grams ÷ 453.59237.
-- [Ounces to Kilograms Converter (oz to kg)](https://unitswift.org/ounce-to-kg): Convert ounces to kilograms using kilograms = ounces × 0.02834952.
-- [Metric Tons to Kilograms Converter (t to kg)](https://unitswift.org/ton-to-kg): Convert metric tons to kilograms using kilograms = metric tons × 1,000.
-- [Kilograms to Metric Tons Converter (kg to t)](https://unitswift.org/kg-to-ton): Convert kilograms to metric tons using metric tons = kilograms ÷ 1,000.
-- [Metric Tons to Pounds Converter (t to lb)](https://unitswift.org/ton-to-pounds): Convert metric tons to pounds using pounds = metric tons × 2,204.62262.
+- [Kilograms to Pounds Converter](https://unitswift.org/kg-to-pounds): Formula: pounds = kilograms × 2.20462262.
+- [Pounds to Kilograms Converter](https://unitswift.org/pounds-to-kg): Formula: kilograms = pounds × 0.45359237.
+- [Grams to Ounces Converter](https://unitswift.org/gram-to-ounce): Formula: ounces = grams ÷ 28.3495231.
+- [Ounces to Grams Converter](https://unitswift.org/ounce-to-gram): Formula: grams = ounces × 28.3495231.
+- [Kilograms to Grams Converter](https://unitswift.org/kg-to-gram): Formula: grams = kilograms × 1,000.
+- [Pounds to Ounces Converter](https://unitswift.org/pounds-to-ounce): Formula: ounces = pounds × 16.
+- [Ounces to Pounds Converter](https://unitswift.org/ounce-to-pounds): Formula: pounds = ounces ÷ 16.
+- [Grams to Kilograms Converter](https://unitswift.org/gram-to-kg): Formula: kilograms = grams ÷ 1,000.
+- [Kilograms to Ounces Converter](https://unitswift.org/kg-to-ounce): Formula: ounces = kilograms × 35.2739619.
+- [Pounds to Grams Converter](https://unitswift.org/pounds-to-grams): Formula: grams = pounds × 453.59237.
+- [Grams to Pounds Converter](https://unitswift.org/gram-to-pounds): Formula: pounds = grams ÷ 453.59237.
+- [Ounces to Kilograms Converter](https://unitswift.org/ounce-to-kg): Formula: kilograms = ounces × 0.02834952.
+- [Metric Tons to Kilograms Converter](https://unitswift.org/ton-to-kg): Formula: kilograms = metric tons × 1,000.
+- [Kilograms to Metric Tons Converter](https://unitswift.org/kg-to-ton): Formula: metric tons = kilograms ÷ 1,000.
+- [Metric Tons to Pounds Converter](https://unitswift.org/ton-to-pounds): Formula: pounds = metric tons × 2,204.62262.
+- [Masha to Grams Converter](https://unitswift.org/masha-to-gram): Formula: grams = masha × 0.972.
+- [Grams to Masha Converter](https://unitswift.org/gram-to-masha): Formula: masha = grams × 1.0288.
+- [Ratti to Grams Converter](https://unitswift.org/ratti-to-gram): Formula: grams = ratti × 0.1215.
+- [Grams to Ratti Converter](https://unitswift.org/gram-to-ratti): Formula: ratti = grams × 8.2267.
+- [Tola to Carats Converter](https://unitswift.org/tola-to-carat): Formula: carats = tola × 58.319.
+- [Carats to Tola Converter](https://unitswift.org/carat-to-tola): Formula: tola = carats × 0.017148.
+- [Carats to Grams Converter](https://unitswift.org/carat-to-gram): Formula: grams = carats × 0.2.
+- [Grams to Carats Converter](https://unitswift.org/gram-to-carat): Formula: carats = grams × 5.
+- [Seer to Grams Converter](https://unitswift.org/seer-to-grams): Formula: grams = seer × 1,000.
+- [Grams to Seer Converter](https://unitswift.org/grams-to-seer): Formula: seer = grams ÷ 1,000.
+- [Maund to Pounds Converter](https://unitswift.org/maund-to-pounds): Formula: pounds = maund × 88.1849.
+- [Pounds to Maund Converter](https://unitswift.org/pounds-to-maund): Formula: maund = pounds ÷ 88.1849.
+- [Stone to Kilograms Converter](https://unitswift.org/stone-to-kg): Formula: kg = stone × 6.35029.
+- [Kilograms to Stone Converter](https://unitswift.org/kg-to-stone): Formula: stone = kg ÷ 6.35029.
+- [Stone to Pounds Converter](https://unitswift.org/stone-to-pounds): Formula: pounds = stone × 14.
+- [Pounds to Stone Converter](https://unitswift.org/pounds-to-stone): Formula: stone = pounds ÷ 14.
+- [Milligrams to Grams Converter](https://unitswift.org/mg-to-gram): Formula: grams = mg ÷ 1000.
+- [Grams to Milligrams Converter](https://unitswift.org/gram-to-mg): Formula: mg = grams × 1000.
+- [Milligrams to Kilograms Converter](https://unitswift.org/mg-to-kg): Formula: kg = mg ÷ 1000000.
+- [Kilograms to Milligrams Converter](https://unitswift.org/kg-to-mg): Formula: mg = kg × 1000000.
+- [Tola to Milligrams Converter](https://unitswift.org/tola-to-mg): Formula: mg = tola × 11663800.
 
 ## Length Converters
 
-- [Inches to Centimeters Converter (in to cm)](https://unitswift.org/inch-to-cm): Convert inches to centimeters using centimeters = inches × 2.54.
-- [Centimeters to Inches Converter (cm to in)](https://unitswift.org/cm-to-inch): Convert centimeters to inches using inches = centimeters ÷ 2.54.
-- [Feet to Meters Converter (ft to m)](https://unitswift.org/feet-to-meter): Convert feet to meters using meters = feet × 0.3048.
-- [Meters to Feet Converter (m to ft)](https://unitswift.org/meter-to-feet): Convert meters to feet using feet = meters × 3.2808399.
-- [Miles to Kilometers Converter (mi to km)](https://unitswift.org/miles-to-km): Convert miles to kilometers using kilometers = miles × 1.609344.
-- [Kilometers to Miles Converter (km to mi)](https://unitswift.org/km-to-miles): Convert kilometers to miles using miles = kilometers × 0.62137119.
-- [Yards to Meters Converter (yd to m)](https://unitswift.org/yard-to-meter): Convert yards to meters using meters = yards × 0.9144.
-- [Meters to Yards Converter (m to yd)](https://unitswift.org/meter-to-yard): Convert meters to yards using yards = meters ÷ 0.9144.
-- [Centimeters to Feet Converter (cm to ft)](https://unitswift.org/cm-to-feet): Convert centimeters to feet using feet = centimeters ÷ 30.48.
-- [Feet to Centimeters Converter (ft to cm)](https://unitswift.org/feet-to-cm): Convert feet to centimeters using centimeters = feet × 30.48.
-- [Kilometers to Meters Converter (km to m)](https://unitswift.org/km-to-meter): Convert kilometers to meters using meters = kilometers × 1,000.
-- [Inches to Feet Converter (in to ft)](https://unitswift.org/inch-to-feet): Convert inches to feet using feet = inches ÷ 12.
-- [Feet to Inches Converter (ft to in)](https://unitswift.org/feet-to-inch): Convert feet to inches using inches = feet × 12.
-- [Millimeters to Inches Converter (mm to in)](https://unitswift.org/mm-to-inch): Convert millimeters to inches using inches = millimeters ÷ 25.4.
-- [Inches to Millimeters Converter (in to mm)](https://unitswift.org/inch-to-mm): Convert inches to millimeters using millimeters = inches × 25.4.
-- [Meters to Centimeters Converter (m to cm)](https://unitswift.org/meter-to-cm): Convert meters to centimeters using centimeters = meters × 100.
-- [Centimeters to Meters Converter (cm to m)](https://unitswift.org/cm-to-meter): Convert centimeters to meters using meters = centimeters ÷ 100.
-- [Miles to Meters Converter (mi to m)](https://unitswift.org/miles-to-meter): Convert miles to meters using meters = miles × 1,609.344.
-- [Yards to Inches Converter (yd to in)](https://unitswift.org/yard-to-inch): Convert yards to inches using inches = yards × 36.
-- [Centimeters to Millimeters Converter (cm to mm)](https://unitswift.org/cm-to-mm): Convert centimeters to millimeters using mm = cm × 10.
-- [Millimeters to Centimeters Converter (mm to cm)](https://unitswift.org/mm-to-cm): Convert millimeters to centimeters using cm = mm ÷ 10.
-- [Meters to Kilometers Converter (m to km)](https://unitswift.org/meter-to-km): Convert meters to kilometers using km = meters ÷ 1,000.
-- [Kilometers to Feet Converter (km to ft)](https://unitswift.org/km-to-feet): Convert kilometers to feet using feet = km × 3,280.839895.
-- [Feet to Kilometers Converter (ft to km)](https://unitswift.org/feet-to-km): Convert feet to kilometers using km = feet × 0.0003048.
-- [Miles to Feet Converter (mi to ft)](https://unitswift.org/miles-to-feet): Convert miles to feet using feet = miles × 5,280.
-- [Feet to Miles Converter (ft to mi)](https://unitswift.org/feet-to-miles): Convert feet to miles using miles = feet ÷ 5,280.
-- [Inches to Meters Converter (in to m)](https://unitswift.org/inch-to-meter): Convert inches to meters using meters = inches × 0.0254.
-- [Meters to Inches Converter (m to in)](https://unitswift.org/meter-to-inch): Convert meters to inches using inches = meters ÷ 0.0254.
-- [Centimeters to Yards Converter (cm to yd)](https://unitswift.org/cm-to-yard): Convert centimeters to yards using yards = cm ÷ 91.44.
-- [Yards to Centimeters Converter (yd to cm)](https://unitswift.org/yard-to-cm): Convert yards to centimeters using cm = yards × 91.44.
-- [Yards to Feet Converter (yd to ft)](https://unitswift.org/yard-to-feet): Convert yards to feet using feet = yards × 3.
-- [Feet to Yards Converter (ft to yd)](https://unitswift.org/feet-to-yard): Convert feet to yards using yards = feet ÷ 3.
+- [Inches to Centimeters Converter](https://unitswift.org/inch-to-cm): Formula: centimeters = inches × 2.54.
+- [Centimeters to Inches Converter](https://unitswift.org/cm-to-inch): Formula: inches = centimeters ÷ 2.54.
+- [Feet to Meters Converter](https://unitswift.org/feet-to-meter): Formula: meters = feet × 0.3048.
+- [Meters to Feet Converter](https://unitswift.org/meter-to-feet): Formula: feet = meters × 3.2808399.
+- [Miles to Kilometers Converter](https://unitswift.org/miles-to-km): Formula: kilometers = miles × 1.609344.
+- [Kilometers to Miles Converter](https://unitswift.org/km-to-miles): Formula: miles = kilometers × 0.62137119.
+- [Yards to Meters Converter](https://unitswift.org/yard-to-meter): Formula: meters = yards × 0.9144.
+- [Centimeters to Feet Converter](https://unitswift.org/cm-to-feet): Formula: feet = centimeters ÷ 30.48.
+- [Kilometers to Meters Converter](https://unitswift.org/km-to-meter): Formula: meters = kilometers × 1,000.
+- [Inches to Feet Converter](https://unitswift.org/inch-to-feet): Formula: feet = inches ÷ 12.
+- [Feet to Inches Converter](https://unitswift.org/feet-to-inch): Formula: inches = feet × 12.
+- [Feet to Centimeters Converter](https://unitswift.org/feet-to-cm): Formula: centimeters = feet × 30.48.
+- [Meters to Yards Converter](https://unitswift.org/meter-to-yard): Formula: yards = meters ÷ 0.9144.
+- [Millimeters to Inches Converter](https://unitswift.org/mm-to-inch): Formula: inches = millimeters ÷ 25.4.
+- [Inches to Millimeters Converter](https://unitswift.org/inch-to-mm): Formula: millimeters = inches × 25.4.
+- [Meters to Centimeters Converter](https://unitswift.org/meter-to-cm): Formula: centimeters = meters × 100.
+- [Centimeters to Meters Converter](https://unitswift.org/cm-to-meter): Formula: meters = centimeters ÷ 100.
+- [Miles to Meters Converter](https://unitswift.org/miles-to-meter): Formula: meters = miles × 1,609.344.
+- [Yards to Inches Converter](https://unitswift.org/yard-to-inch): Formula: inches = yards × 36.
+- [Centimeters to Millimeters Converter](https://unitswift.org/cm-to-mm): Formula: mm = cm × 10.
+- [Millimeters to Centimeters Converter](https://unitswift.org/mm-to-cm): Formula: cm = mm ÷ 10.
+- [Meters to Kilometers Converter](https://unitswift.org/meter-to-km): Formula: km = meters ÷ 1,000.
+- [Kilometers to Feet Converter](https://unitswift.org/km-to-feet): Formula: feet = km × 3,280.839895.
+- [Feet to Kilometers Converter](https://unitswift.org/feet-to-km): Formula: km = feet × 0.0003048.
+- [Miles to Feet Converter](https://unitswift.org/miles-to-feet): Formula: feet = miles × 5,280.
+- [Feet to Miles Converter](https://unitswift.org/feet-to-miles): Formula: miles = feet ÷ 5,280.
+- [Inches to Meters Converter](https://unitswift.org/inch-to-meter): Formula: meters = inches × 0.0254.
+- [Meters to Inches Converter](https://unitswift.org/meter-to-inch): Formula: inches = meters ÷ 0.0254.
+- [Centimeters to Yards Converter](https://unitswift.org/cm-to-yard): Formula: yards = cm ÷ 91.44.
+- [Yards to Centimeters Converter](https://unitswift.org/yard-to-cm): Formula: cm = yards × 91.44.
+- [Yards to Feet Converter](https://unitswift.org/yard-to-feet): Formula: feet = yards × 3.
+- [Feet to Yards Converter](https://unitswift.org/feet-to-yard): Formula: yards = feet ÷ 3.
+- [Gaz to Inches Converter](https://unitswift.org/gaz-to-inches): Formula: inches = gaz × 36.
+- [Inches to Gaz Converter](https://unitswift.org/inches-to-gaz): Formula: gaz = inches ÷ 36.
+- [Gaz to Yards Converter](https://unitswift.org/gaz-to-yards): Formula: yards = gaz × 1.
+- [Yards to Gaz Converter](https://unitswift.org/yards-to-gaz): Formula: gaz = yards × 1.
 
 ## Temperature Converters
 
-- [Celsius to Fahrenheit Converter (°C to °F)](https://unitswift.org/celsius-to-fahrenheit): Convert Celsius to Fahrenheit using °F = (°C × 1.8) + 32.
-- [Fahrenheit to Celsius Converter (°F to °C)](https://unitswift.org/fahrenheit-to-celsius): Convert Fahrenheit to Celsius using °C = (°F − 32) ÷ 1.8.
-- [Celsius to Kelvin Converter (°C to K)](https://unitswift.org/celsius-to-kelvin): Convert Celsius to Kelvin using K = °C + 273.15.
-- [Kelvin to Celsius Converter (K to °C)](https://unitswift.org/kelvin-to-celsius): Convert Kelvin to Celsius using °C = K − 273.15.
-- [Fahrenheit to Kelvin Converter (°F to K)](https://unitswift.org/fahrenheit-to-kelvin): Convert Fahrenheit to Kelvin using K = (°F − 32) × 5/9 + 273.15.
+- [Celsius to Fahrenheit Converter](https://unitswift.org/celsius-to-fahrenheit): Formula: °F = (°C × 1.8) + 32.
+- [Fahrenheit to Celsius Converter](https://unitswift.org/fahrenheit-to-celsius): Formula: °C = (°F − 32) ÷ 1.8.
+- [Celsius to Kelvin Converter](https://unitswift.org/celsius-to-kelvin): Formula: K = °C + 273.15.
+- [Kelvin to Celsius Converter](https://unitswift.org/kelvin-to-celsius): Formula: °C = K − 273.15.
+- [Fahrenheit to Kelvin Converter](https://unitswift.org/fahrenheit-to-kelvin): Formula: K = (°F − 32) × 5/9 + 273.15.
 
 ## Volume Converters
 
-- [Liters to Gallons Converter (L to US gal)](https://unitswift.org/liter-to-gallon): Convert liters to US liquid gallons using gallons = liters ÷ 3.785411784.
-- [Gallons to Liters Converter (US gal to L)](https://unitswift.org/gallon-to-liter): Convert US liquid gallons to liters using liters = gallons × 3.785411784.
-- [Milliliters to Liters Converter (mL to L)](https://unitswift.org/ml-to-liter): Convert milliliters to liters using liters = milliliters ÷ 1,000.
-- [Liters to Milliliters Converter (L to mL)](https://unitswift.org/liter-to-ml): Convert liters to milliliters using milliliters = liters × 1,000.
-- [Gallons to Milliliters Converter (US gal to mL)](https://unitswift.org/gallon-to-ml): Convert US liquid gallons to milliliters using milliliters = gallons × 3,785.4118.
-- [Cups to Milliliters Converter (cup to mL)](https://unitswift.org/cup-to-ml): Convert US cups to milliliters using mL = US cups × 236.5882365.
-- [Milliliters to Cups Converter (mL to cup)](https://unitswift.org/ml-to-cup): Convert milliliters to US cups using US cups = mL ÷ 236.5882365.
-- [Tablespoons to Milliliters Converter (tbsp to mL)](https://unitswift.org/tbsp-to-ml): Convert US tablespoons to milliliters using mL = US tbsp × 14.7867648.
-- [Teaspoons to Milliliters Converter (tsp to mL)](https://unitswift.org/tsp-to-ml): Convert US teaspoons to milliliters using mL = US tsp × 4.9289216.
+- [Liters to Gallons Converter](https://unitswift.org/liter-to-gallon): Formula: gallons = liters ÷ 3.785411784.
+- [Gallons to Liters Converter](https://unitswift.org/gallon-to-liter): Formula: liters = gallons × 3.785411784.
+- [Milliliters to Liters Converter](https://unitswift.org/ml-to-liter): Formula: liters = milliliters ÷ 1,000.
+- [Liters to Milliliters Converter](https://unitswift.org/liter-to-ml): Formula: milliliters = liters × 1,000.
+- [Gallons to Milliliters Converter](https://unitswift.org/gallon-to-ml): Formula: milliliters = gallons × 3,785.4118.
+- [Cups to Milliliters Converter](https://unitswift.org/cup-to-ml): Formula: mL = US cups × 236.5882365.
+- [Milliliters to Cups Converter](https://unitswift.org/ml-to-cup): Formula: US cups = mL ÷ 236.5882365.
+- [Tablespoons to Milliliters Converter](https://unitswift.org/tbsp-to-ml): Formula: mL = US tbsp × 14.7867648.
+- [Teaspoons to Milliliters Converter](https://unitswift.org/tsp-to-ml): Formula: mL = US tsp × 4.9289216.
+- [Pints to Milliliters Converter](https://unitswift.org/pint-to-ml): Formula: ml = pints × 473.176.
+- [Milliliters to Pints Converter](https://unitswift.org/ml-to-pint): Formula: pints = ml ÷ 473.176.
+- [Pints to Liters Converter](https://unitswift.org/pint-to-liters): Formula: liters = pints × 0.473176.
+- [Liters to Pints Converter](https://unitswift.org/liters-to-pint): Formula: pints = liters ÷ 0.473176.
+- [Tablespoons to Teaspoons Converter](https://unitswift.org/tbsp-to-tsp): Formula: teaspoons = tablespoons × 3.
+- [Teaspoons to Tablespoons Converter](https://unitswift.org/tsp-to-tbsp): Formula: tablespoons = teaspoons ÷ 3.
 
 ## Speed Converters
 
-- [MPH to KM/H Speed Converter (mph to km/h)](https://unitswift.org/mph-to-kmh): Convert miles per hour to kilometers per hour using km/h = mph × 1.609344.
-- [KM/H to MPH Speed Converter (km/h to mph)](https://unitswift.org/kmh-to-mph): Convert kilometers per hour to miles per hour using mph = km/h ÷ 1.609344.
-- [KM/H to m/s Speed Converter (km/h to m/s)](https://unitswift.org/kmh-to-ms): Convert kilometers per hour to meters per second using m/s = km/h ÷ 3.6.
-- [m/s to KM/H Speed Converter (m/s to km/h)](https://unitswift.org/ms-to-kmh): Convert meters per second to kilometers per hour using km/h = m/s × 3.6.
-- [Knots to KM/H Speed Converter (kn to km/h)](https://unitswift.org/knots-to-kmh): Convert knots to kilometers per hour using km/h = knots × 1.852.
+- [MPH to KM/H Speed Converter](https://unitswift.org/mph-to-kmh): Formula: km/h = mph × 1.609344.
+- [KM/H to MPH Speed Converter](https://unitswift.org/kmh-to-mph): Formula: mph = km/h ÷ 1.609344.
+- [KM/H to Meters per Second Converter](https://unitswift.org/kmh-to-ms): Formula: m/s = km/h ÷ 3.6.
+- [Meters per Second to KM/H Converter](https://unitswift.org/ms-to-kmh): Formula: km/h = m/s × 3.6.
+- [Knots to KM/H Converter](https://unitswift.org/knots-to-kmh): Formula: km/h = knots × 1.852.
+- [Meters per Second to Knots Converter](https://unitswift.org/ms-to-knots): Formula: knots = m/s × 1.94384.
 
 ## Area Converters
 
-- [Square Feet to Square Meters Converter (sq ft to sq m)](https://unitswift.org/sqft-to-sqm): Convert square feet to square meters using sq m = sq ft × 0.09290304.
-- [Square Meters to Square Feet Converter (sq m to sq ft)](https://unitswift.org/sqm-to-sqft): Convert square meters to square feet using sq ft = sq m × 10.76391042.
-- [Acres to Square Feet Converter (ac to sq ft)](https://unitswift.org/acre-to-sqft): Convert acres to square feet using sq ft = acres × 43,560.
-- [Acres to Kanal Converter (ac to kanal)](https://unitswift.org/acre-to-kanal): Convert acres to kanal using kanal = acres × 8.
-- [Kanal to Acres Converter (kanal to ac)](https://unitswift.org/kanal-to-acre): Convert kanal to acres using acres = kanal × 0.125.
-- [Square Yards to Marla Converter (sq yd to marla)](https://unitswift.org/square-yards-to-marla): Convert square yards to marla using marla = square yards ÷ 30.25.
-- [Marla to Square Yards Converter (marla to sq yd)](https://unitswift.org/marla-to-square-yards): Convert marla to square yards using square yards = marla × 30.25.
-- [Marla to Square Meters Converter (marla to sq m)](https://unitswift.org/marla-to-square-meter): Convert marla to square meters using sq m = marla × 25.2929.
-- [Square Meters to Acres Converter (sq m to ac)](https://unitswift.org/sqm-to-acre): Convert square meters to acres using acres = sq m ÷ 4,046.8564224.
-- [Acres to Square Meters Converter (ac to sq m)](https://unitswift.org/acre-to-sqm): Convert acres to square meters using sq m = acres × 4,046.8564224.
-- [Square Yards to Square Feet Converter (sq yd to sq ft)](https://unitswift.org/sqyard-to-sqft): Convert square yards to square feet using sq ft = sq yd × 9.
-- [Square Feet to Square Yards Converter (sq ft to sq yd)](https://unitswift.org/sqft-to-sqyard): Convert square feet to square yards using sq yd = sq ft ÷ 9.
-- [Hectares to Acres Converter (ha to ac)](https://unitswift.org/hectare-to-acre): Convert hectares to acres using acres = hectares × 2.47105381.
-- [Acres to Hectares Converter (ac to ha)](https://unitswift.org/acre-to-hectare): Convert acres to hectares using hectares = acres × 0.40468564.
+- [Square Feet to Square Meters Converter](https://unitswift.org/sqft-to-sqm): Formula: sq m = sq ft × 0.09290304.
+- [Square Meters to Square Feet Converter](https://unitswift.org/sqm-to-sqft): Formula: sq ft = sq m × 10.76391042.
+- [Acres to Square Feet Converter](https://unitswift.org/acre-to-sqft): Formula: sq ft = acres × 43,560.
+- [Square Feet to Acres Converter](https://unitswift.org/sqft-to-acre): Formula: acres = sq ft ÷ 43,560.
+- [Acres to Kanal Converter](https://unitswift.org/acre-to-kanal): Formula: kanal = acres × 8.
+- [Square Yards to Marla Calculator Pakistan (1 Marla = 30.25 Sq Yd)](https://unitswift.org/square-yards-to-marla): Formula: marla = square yards ÷ 30.25.
+- [Kanal to Acres Converter](https://unitswift.org/kanal-to-acre): Formula: acres = kanal × 0.125.
+- [Marla to Square Yards Converter](https://unitswift.org/marla-to-square-yards): Formula: square yards = marla × 30.25.
+- [Marla to Square Meters Converter](https://unitswift.org/marla-to-square-meter): Formula: sq m = marla × 25.2929.
+- [Square Meters to Marla Converter](https://unitswift.org/square-meter-to-marla): Formula: marla = sq m ÷ 25.2929.
+- [Kanal to Square Meters Converter](https://unitswift.org/kanal-to-square-meter): Formula: sq m = kanal × 505.8571.
+- [Square Meters to Acres Converter](https://unitswift.org/sqm-to-acre): Formula: acres = sq m ÷ 4,046.8564224.
+- [Acres to Square Meters Converter](https://unitswift.org/acre-to-sqm): Formula: sq m = acres × 4,046.8564224.
+- [Square Yards to Square Feet Converter](https://unitswift.org/sqyard-to-sqft): Formula: sq ft = sq yd × 9.
+- [Square Feet to Square Yards Converter](https://unitswift.org/sqft-to-sqyard): Formula: sq yd = sq ft ÷ 9.
+- [Hectares to Acres Converter](https://unitswift.org/hectare-to-acre): Formula: acres = hectares × 2.47105381.
+- [Acres to Hectares Converter](https://unitswift.org/acre-to-hectare): Formula: hectares = acres × 0.40468564.
+- [Marla to Cents Converter](https://unitswift.org/marla-to-cents): Formula: cents = marla × 0.625.
+- [Cents to Marla Converter](https://unitswift.org/cents-to-marla): Formula: marla = cents × 1.6.
+- [Kanal to Cents Converter](https://unitswift.org/kanal-to-cents): Formula: cents = kanal × 12.5.
+- [Cents to Kanal Converter](https://unitswift.org/cents-to-kanal): Formula: kanal = cents ÷ 12.5.
+- [Acres to Cents Converter](https://unitswift.org/acre-to-cents): Formula: cents = acres × 100.
+- [Cents to Acres Converter](https://unitswift.org/cents-to-acre): Formula: acres = cents ÷ 100.
 
 ## Local Units Converters
 
-- [Marla to Square Feet Converter (marla to sq ft)](https://unitswift.org/marla-to-sqft): Convert marla to square feet using sq ft = marla × 272.25.
-- [Square Feet to Marla Converter (sq ft to marla)](https://unitswift.org/sqft-to-marla): Convert square feet to marla using marla = sq ft ÷ 272.25.
-- [Kanal to Marla Converter (kanal to marla)](https://unitswift.org/kanal-to-marla): Convert kanal to marla using marla = kanal × 20.
-- [Marla to Kanal Converter (marla to kanal)](https://unitswift.org/marla-to-kanal): Convert marla to kanal using kanal = marla ÷ 20.
-- [Tola to Grams Converter (tola to g)](https://unitswift.org/tola-to-gram): Convert tola to grams using grams = tola × 11.6638.
-- [Grams to Tola Converter (g to tola)](https://unitswift.org/gram-to-tola): Convert grams to tola using tola = grams ÷ 11.6638.
-- [Seer to Kilograms Converter (seer to kg)](https://unitswift.org/seer-to-kg): Convert seer to kilograms using kilograms = seer × 0.9331.
-- [Kilograms to Seer Converter (kg to seer)](https://unitswift.org/kg-to-seer): Convert kilograms to seer using seer = kilograms ÷ 0.9331.
-- [Gaz to Feet Converter (gaz to ft)](https://unitswift.org/gaz-to-feet): Convert gaz to feet using feet = gaz × 3.
-- [Feet to Gaz Converter (ft to gaz)](https://unitswift.org/feet-to-gaz): Convert feet to gaz using gaz = feet ÷ 3.
-- [Meters to Gaz Converter (m to gaz)](https://unitswift.org/meter-to-gaz): Convert meters to gaz using gaz = meters ÷ 0.9144.
-- [Kilograms to Tola Converter (kg to tola)](https://unitswift.org/kg-to-tola): Convert kilograms to tola using tola = (kg × 1,000) ÷ 11.6638.
-- [Tola to Kilograms Converter (tola to kg)](https://unitswift.org/tola-to-kg): Convert tola to kilograms using kg = (tola × 11.6638) ÷ 1,000.
-- [Maund to Kilograms Converter (maund to kg)](https://unitswift.org/maund-to-kg): Convert maund to kilograms using kilograms = maund × 40.
-- [Kilograms to Maund Converter (kg to maund)](https://unitswift.org/kg-to-maund): Convert kilograms to maund using maund = kilograms ÷ 40.
-- [Seer to Pounds Converter (seer to lb)](https://unitswift.org/seer-to-pounds): Convert seer to pounds using pounds = seer × 2.057133.
-- [Pounds to Seer Converter (lb to seer)](https://unitswift.org/pounds-to-seer): Convert pounds to seer using seer = pounds × 0.486113.
-- [Kanal to Square Feet Converter (kanal to sq ft)](https://unitswift.org/kanal-to-sqft): Convert kanal to square feet using sq ft = kanal × 5,445.
-- [Square Feet to Kanal Converter (sq ft to kanal)](https://unitswift.org/sqft-to-kanal): Convert square feet to kanal using kanal = sq ft ÷ 5,445.
+- [Marla to Square Feet Converter (Pakistan 272.25 Sq Ft)](https://unitswift.org/marla-to-sqft): Formula: sq ft = marla × 272.25.
+- [Square Feet to Marla Converter](https://unitswift.org/sqft-to-marla): Formula: marla = sq ft ÷ 272.25.
+- [Kanal to Marla Calculator Pakistan](https://unitswift.org/kanal-to-marla): Formula: marla = kanal × 20.
+- [Tola to Gram Gold Weight Converter Pakistan](https://unitswift.org/tola-to-gram): Formula: grams = tola × 11.6638.
+- [Grams to Tola Converter](https://unitswift.org/gram-to-tola): Formula: tola = grams ÷ 11.6638.
+- [Seer to Kilograms Calculator Pakistan (1 Seer = 1 Kg)](https://unitswift.org/seer-to-kg): Formula: kilograms = seer × 1.
+- [Kilograms to Seer Converter](https://unitswift.org/kg-to-seer): Formula: seer = kilograms × 1.
+- [Marla to Kanal Converter](https://unitswift.org/marla-to-kanal): Formula: kanal = marla ÷ 20.
+- [Gaz to Feet Land Converter Pakistan (1 Gaz = 3 Feet)](https://unitswift.org/gaz-to-feet): Formula: feet = gaz × 3.
+- [Feet to Gaz Converter](https://unitswift.org/feet-to-gaz): Formula: gaz = feet ÷ 3.
+- [Gaz to Meters Converter](https://unitswift.org/gaz-to-meter): Formula: meters = gaz × 0.9144.
+- [Meters to Gaz Converter](https://unitswift.org/meter-to-gaz): Formula: gaz = meters ÷ 0.9144.
+- [Kilograms to Tola Converter](https://unitswift.org/kg-to-tola): Formula: tola = (kg × 1,000) ÷ 11.6638.
+- [Tola to Kilograms Converter](https://unitswift.org/tola-to-kg): Formula: kg = (tola × 11.6638) ÷ 1,000.
+- [Maund to Kilograms Converter Pakistan (1 Maund = 40 Kg)](https://unitswift.org/maund-to-kg): Formula: kilograms = maund × 40.
+- [Kilograms to Maund Converter](https://unitswift.org/kg-to-maund): Formula: maund = kilograms ÷ 40.
+- [Seer to Pounds Converter](https://unitswift.org/seer-to-pounds): Formula: pounds = seer × 2.204623.
+- [Pounds to Seer Converter](https://unitswift.org/pounds-to-seer): Formula: seer = pounds × 0.453592.
+- [Kanal to Square Feet Converter Pakistan (1 Kanal = 5,445 Sq Ft)](https://unitswift.org/kanal-to-sqft): Formula: sq ft = kanal × 5,445.
+- [Square Feet to Kanal Converter](https://unitswift.org/sqft-to-kanal): Formula: kanal = sq ft ÷ 5,445.
 
-## Data Storage Converters
+## Data Converters
 
-- [MB to GB Converter (Megabytes to Gigabytes)](https://unitswift.org/mb-to-gb): Convert megabytes to gigabytes using GB = MB ÷ 1,024.
-- [GB to MB Converter (Gigabytes to Megabytes)](https://unitswift.org/gb-to-mb): Convert gigabytes to megabytes using MB = GB × 1,024.
-- [KB to MB Converter (Kilobytes to Megabytes)](https://unitswift.org/kb-to-mb): Convert kilobytes to megabytes using MB = KB ÷ 1,024.
-- [MB to KB Converter (Megabytes to Kilobytes)](https://unitswift.org/mb-to-kb): Convert megabytes to kilobytes using KB = MB × 1,024.
-- [GB to TB Converter (Gigabytes to Terabytes)](https://unitswift.org/gb-to-tb): Convert gigabytes to terabytes using TB = GB ÷ 1,024.
-- [TB to GB Converter (Terabytes to Gigabytes)](https://unitswift.org/tb-to-gb): Convert terabytes to gigabytes using GB = TB × 1,024.
+- [MB to GB Converter (Megabytes to Gigabytes)](https://unitswift.org/mb-to-gb): Formula: GB = MB ÷ 1,024.
+- [KB to MB Converter (Kilobytes to Megabytes)](https://unitswift.org/kb-to-mb): Formula: MB = KB ÷ 1,024.
+- [GB to MB Converter (Gigabytes to Megabytes)](https://unitswift.org/gb-to-mb): Formula: MB = GB × 1,024.
+- [MB to KB Converter (Megabytes to Kilobytes)](https://unitswift.org/mb-to-kb): Formula: KB = MB × 1,024.
+- [GB to TB Converter (Gigabytes to Terabytes)](https://unitswift.org/gb-to-tb): Formula: TB = GB ÷ 1,024.
+- [TB to GB Converter (Terabytes to Gigabytes)](https://unitswift.org/tb-to-gb): Formula: GB = TB × 1,024.
+- [Terabytes to Megabytes Converter](https://unitswift.org/tb-to-mb): Formula: megabytes = terabytes × 1048576.
+- [Kilobytes to Gigabytes Converter](https://unitswift.org/kb-to-gb): Formula: gigabytes = kilobytes ÷ 1048576.
 
-## Site Information
+## Pressure Converters
 
-- [Home](https://unitswift.org/): Browse and search all 105 unit converters on UnitSwift.
-- [About UnitSwift](https://unitswift.org/about): Learn about UnitSwift, built by Naseeb with no sign-up and no personal data tracking.
-- [Contact UnitSwift](https://unitswift.org/contact): Report a conversion issue or request a new unit converter.
-- [Privacy Policy](https://unitswift.org/privacy-policy): Plain-English privacy policy explaining browser-based calculations.
+- [PSI to Bar Converter](https://unitswift.org/psi-to-bar): Formula: bar = psi ÷ 14.5038.
+- [Bar to PSI Converter](https://unitswift.org/bar-to-psi): Formula: psi = bar × 14.5038.
+
+## Time Converters
+
+- [Hours to Minutes Converter](https://unitswift.org/hours-to-minutes): Formula: minutes = hours × 60.
+- [Minutes to Hours Converter](https://unitswift.org/minutes-to-hours): Formula: hours = minutes ÷ 60.
+- [Days to Hours Converter](https://unitswift.org/days-to-hours): Formula: hours = days × 24.
+- [Hours to Days Converter](https://unitswift.org/hours-to-days): Formula: days = hours ÷ 24.
+- [Seconds to Minutes Converter](https://unitswift.org/seconds-to-minutes): Formula: minutes = seconds ÷ 60.
+- [Minutes to Seconds Converter](https://unitswift.org/minutes-to-seconds): Formula: seconds = minutes × 60.

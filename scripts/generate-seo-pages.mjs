@@ -151,6 +151,11 @@ function main() {
       }
     }
 
+    const htmlContent = fs.readFileSync(targetHtmlPath, 'utf8');
+    if (/unitswift\.com/i.test(htmlContent)) {
+      throw new Error(`Unexpected unitswift.com reference found in ${targetHtmlPath}`);
+    }
+
     const { title, description } = verifyAndFinalizeRouteHtml(targetHtmlPath, url);
     if (seenTitles.has(title)) {
       throw new Error(`Duplicate <title> "${title}" found on ${url} and ${seenTitles.get(title)}`);
@@ -163,6 +168,15 @@ function main() {
     seenTitles.set(title, url);
     seenDescriptions.set(description, url);
     verifiedCount++;
+  }
+
+  for (const staticFile of ['sitemap.xml', 'robots.txt', 'llms.txt']) {
+    const filePath = path.join(DIST_DIR, staticFile);
+    assertExists(filePath, `dist/${staticFile}`);
+    const content = fs.readFileSync(filePath, 'utf8');
+    if (/unitswift\.com/i.test(content)) {
+      throw new Error(`Unexpected unitswift.com reference found in dist/${staticFile}`);
+    }
   }
 
   console.log(
