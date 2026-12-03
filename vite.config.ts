@@ -33,6 +33,56 @@ function autoSeoAndSitemapPlugin(): Plugin {
           res.end(fs.readFileSync(robotsPath, 'utf8'));
           return;
         }
+        if (cleanUrl === '/privacy' || cleanUrl === '/privacy/') {
+          res.statusCode = 301;
+          res.setHeader('Location', '/privacy-policy');
+          res.end();
+          return;
+        }
+        next();
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const cleanUrl = (req.url || '/').split('?')[0];
+        if (cleanUrl === '/privacy' || cleanUrl === '/privacy/') {
+          res.statusCode = 301;
+          res.setHeader('Location', '/privacy-policy');
+          res.end();
+          return;
+        }
+        if (cleanUrl !== '/' && cleanUrl.endsWith('/')) {
+          res.statusCode = 301;
+          res.setHeader('Location', cleanUrl.slice(0, -1));
+          res.end();
+          return;
+        }
+        if (
+          cleanUrl.startsWith('/assets/') ||
+          cleanUrl.startsWith('/.well-known/') ||
+          cleanUrl.includes('.')
+        ) {
+          next();
+          return;
+        }
+        const distDir = path.resolve(__dirname, 'dist');
+        const targetHtml =
+          cleanUrl === '/'
+            ? path.join(distDir, 'index.html')
+            : path.join(distDir, `${cleanUrl.slice(1)}.html`);
+        if (fs.existsSync(targetHtml)) {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(fs.readFileSync(targetHtml, 'utf8'));
+          return;
+        }
+        const notFoundFile = path.join(distDir, '404.html');
+        if (fs.existsSync(notFoundFile)) {
+          res.statusCode = 404;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(fs.readFileSync(notFoundFile, 'utf8'));
+          return;
+        }
         next();
       });
     },

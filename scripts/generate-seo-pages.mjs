@@ -129,6 +129,14 @@ function main() {
   ensureNoConflictingRedirects();
   ensureRobotsTxt();
   assertExists(path.join(DIST_DIR, 'llms.txt'), 'dist/llms.txt');
+  assertExists(path.join(DIST_DIR, '_redirects'), 'dist/_redirects');
+
+  const notFoundPath = path.join(DIST_DIR, '404.html');
+  assertExists(notFoundPath, 'dist/404.html');
+  const notFoundHtml = fs.readFileSync(notFoundPath, 'utf8');
+  if (!/noindex/i.test(notFoundHtml) || /<link\s+rel="canonical"/i.test(notFoundHtml)) {
+    throw new Error('dist/404.html must include noindex and must not contain a canonical tag');
+  }
 
   const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
   const urls = parseSitemapUrls(sitemapPath);
