@@ -8,7 +8,7 @@ import { AboutPage, ContactPage, PrivacyPolicyPage, TermsPage, DisclaimerPage } 
 import { CATEGORIES, CONVERTERS, findConverterBySlug, getConverterSeoTitle, getConverterSeoDescription } from './data/converters';
 import { findCategoryPageBySlug, getCategoryPageForConverter } from './data/categoryPages';
 import { SITE_PAGES_SEO } from './data/siteSeo';
-import { RICH_CONVERTER_CONTENT } from './data/richConverterContent';
+import type { RichConverterContent } from './data/richConverterContent';
 import { updatePageSEO } from './utils/seo';
 
 const SESSION_PATH_KEY = 'unitswift_active_path';
@@ -28,6 +28,38 @@ function toBrowserPath(normalizedPath: string): string {
   return normalizedPath;
 }
 
+function isInsideIframe(): boolean {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+function getInitialSearchQuery(): string {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return (params.get('q') || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+function readInitialRichEntry(slug: string): RichConverterContent | undefined {
+  if (typeof document === 'undefined') return undefined;
+  try {
+    const el = document.getElementById('initial-rich-content');
+    if (!el || !el.textContent) return undefined;
+    const parsed = JSON.parse(el.textContent) as { slug?: string; data?: RichConverterContent };
+    if (parsed && parsed.slug === slug && parsed.data) {
+      return parsed.data;
+    }
+  } catch {
+    // Ignore parse error
+  }
+  return undefined;
+}
+
 function getInitialPath(): string {
   const urlPath = normalizePath(window.location.pathname);
   if (urlPath !== '/') {
@@ -39,26 +71,28 @@ function getInitialPath(): string {
     return urlPath;
   }
 
-  // If the preview iframe reloaded at '/', restore the active converter path from sessionStorage
-  try {
-    const savedPath = sessionStorage.getItem(SESSION_PATH_KEY);
-    if (savedPath && savedPath !== '/') {
-      const normalizedSaved = normalizePath(savedPath);
-      if (
-        findConverterBySlug(normalizedSaved.slice(1)) ||
-        findCategoryPageBySlug(normalizedSaved.slice(1)) ||
-        normalizedSaved === '/bulk-converter' ||
-        normalizedSaved === '/about' ||
-        normalizedSaved === '/contact' ||
-        normalizedSaved === '/privacy-policy' ||
-        normalizedSaved === '/terms' ||
-        normalizedSaved === '/disclaimer'
-      ) {
-        return normalizedSaved;
+  // Only restore sessionStorage path inside embedded preview iframes that reset to '/' on reload
+  if (isInsideIframe()) {
+    try {
+      const savedPath = sessionStorage.getItem(SESSION_PATH_KEY);
+      if (savedPath && savedPath !== '/') {
+        const normalizedSaved = normalizePath(savedPath);
+        if (
+          findConverterBySlug(normalizedSaved.slice(1)) ||
+          findCategoryPageBySlug(normalizedSaved.slice(1)) ||
+          normalizedSaved === '/bulk-converter' ||
+          normalizedSaved === '/about' ||
+          normalizedSaved === '/contact' ||
+          normalizedSaved === '/privacy-policy' ||
+          normalizedSaved === '/terms' ||
+          normalizedSaved === '/disclaimer'
+        ) {
+          return normalizedSaved;
+        }
       }
+    } catch {
+      // Ignore storage errors
     }
-  } catch {
-    // Ignore storage errors
   }
 
   return '/';
@@ -66,7 +100,9 @@ function getInitialPath(): string {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(getInitialPath);
+  const [initialSearchQuery] = useState<string>(getInitialSearchQuery);
   const [preservedInput, setPreservedInput] = useState<string | undefined>(undefined);
+  const [richMap, setRichMap] = useState<Record<string, RichConverterContent> | null>(null);
 
   // Default to light mode for every visitor regardless of device settings, and remember manual toggle choice
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -103,10 +139,11 @@ export default function App() {
     try {
       sessionStorage.setItem(SESSION_PATH_KEY, initialNormalized);
       if (window.location.pathname !== initialBrowserPath || !window.history.state?.path) {
+        const search = initialNormalized === '/' && window.location.search ? window.location.search : '';
         window.history.replaceState(
           { path: initialNormalized, scrollToId: window.history.state?.scrollToId },
           '',
-          initialBrowserPath
+          `${initialBrowserPath}${search}`
         );
       }
     } catch {
@@ -193,6 +230,23 @@ export default function App() {
   const activeCategoryPage = findCategoryPageBySlug(slug);
 
   useEffect(() => {
+    if (!activeConverter || richMap) return;
+    let cancelled = false;
+    import('./data/richConverterContent')
+      .then((mod) => {
+        if (!cancelled) {
+          setRichMap(mod.RICH_CONVERTER_CONTENT);
+        }
+      })
+      .catch(() => {
+        // Ignore chunk fetch error
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeConverter, richMap]);
+
+  useEffect(() => {
     if (currentPath === '/') {
       updatePageSEO({
         title: SITE_PAGES_SEO['/'].title,
@@ -210,7 +264,7 @@ export default function App() {
         ],
       });
     } else if (activeConverter) {
-      const richContent = RICH_CONVERTER_CONTENT[activeConverter.slug];
+      const richContent = richMap?.[activeConverter.slug] || readInitialRichEntry(activeConverter.slug);
       const categoryObj = CATEGORIES.find((c) => c.id === activeConverter.category);
       const categoryPage = getCategoryPageForConverter(activeConverter);
       updatePageSEO({
@@ -294,7 +348,7 @@ export default function App() {
         noindex: true,
       });
     }
-  }, [currentPath, activeConverter, activeCategoryPage]);
+  }, [currentPath, activeConverter, activeCategoryPage, richMap]);
 
   return (
     <Layout
@@ -304,13 +358,14 @@ export default function App() {
       onToggleTheme={handleToggleTheme}
     >
       {currentPath === '/' ? (
-        <HomePage navigate={navigate} />
+        <HomePage navigate={navigate} initialSearchQuery={initialSearchQuery} />
       ) : activeCategoryPage ? (
         <CategoryPage categoryPage={activeCategoryPage} navigate={navigate} />
       ) : activeConverter ? (
         <ConverterPage
           converter={activeConverter}
           initialInput={preservedInput}
+          initialRichContent={richMap?.[activeConverter.slug]}
           navigate={navigate}
         />
       ) : currentPath === '/bulk-converter' ? (

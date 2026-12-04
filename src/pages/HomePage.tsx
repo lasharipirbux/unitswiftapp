@@ -26,6 +26,7 @@ import { LogoMark } from '../components/LogoMark';
 
 interface HomePageProps {
   navigate: (to: string, options?: { preserveInput?: string; scrollToId?: string }) => void;
+  initialSearchQuery?: string;
 }
 
 const CATEGORY_ICONS: Record<CategoryId, React.ComponentType<{ className?: string }>> = {
@@ -46,10 +47,28 @@ const CATEGORY_PAGE_ICONS: Record<CategoryPageIconKey, React.ComponentType<{ cla
   weight: Scale,
   length: Ruler,
   temperature: Thermometer,
+  volume: Droplets,
+  speed: Gauge,
+  data: HardDrive,
+  pressure: Activity,
+  time: Clock,
 };
 
-export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+const CATEGORY_ID_TO_HUB_SLUG: Record<CategoryId, string> = {
+  local: 'land-converters',
+  area: 'land-converters',
+  weight: 'gold-and-weight-converters',
+  length: 'length-converters',
+  temperature: 'temperature-converters',
+  volume: 'volume-converters',
+  speed: 'speed-converters',
+  data: 'data-converters',
+  pressure: 'pressure-converters',
+  time: 'time-converters',
+};
+
+export const HomePage: React.FC<HomePageProps> = ({ navigate, initialSearchQuery = '' }) => {
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -200,7 +219,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {CATEGORY_PAGES.map((catPage) => {
+            {CATEGORY_PAGES.slice(0, 4).map((catPage) => {
               const CatIcon = CATEGORY_PAGE_ICONS[catPage.iconKey];
               return (
                 <a
@@ -365,18 +384,34 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                   className="scroll-mt-24 space-y-5"
                 >
                   {/* Category Heading */}
-                  <div className="flex flex-wrap items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#F0F6FF] dark:bg-[#1E2D4A] border border-[#1F2A44]/12 dark:border-white/10 text-[#1F2A44] dark:text-[#F2C94C] flex items-center justify-center shrink-0">
-                      <IconComponent className="w-4.5 h-4.5" />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#F0F6FF] dark:bg-[#1E2D4A] border border-[#1F2A44]/12 dark:border-white/10 text-[#1F2A44] dark:text-[#F2C94C] flex items-center justify-center shrink-0">
+                        <IconComponent className="w-4.5 h-4.5" />
+                      </div>
+                      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1F2A44] dark:text-white">
+                        <a
+                          href={`/${CATEGORY_ID_TO_HUB_SLUG[category.id]}`}
+                          onClick={(e) => handleCardClick(e, CATEGORY_ID_TO_HUB_SLUG[category.id])}
+                          className="hover:underline decoration-[#F2C94C] decoration-2 underline-offset-4"
+                        >
+                          {category.name}
+                        </a>
+                      </h2>
+                      {category.note && (
+                        <span className="text-xs font-medium text-[#1F2A44]/75 dark:text-[#F2C94C] bg-[#F2C94C]/20 dark:bg-[#F2C94C]/10 border border-[#F2C94C]/40 rounded-lg px-2.5 py-1">
+                          {category.note}
+                        </span>
+                      )}
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1F2A44] dark:text-white">
-                      {category.name}
-                    </h2>
-                    {category.note && (
-                      <span className="text-xs font-medium text-[#1F2A44]/75 dark:text-[#F2C94C] bg-[#F2C94C]/20 dark:bg-[#F2C94C]/10 border border-[#F2C94C]/40 rounded-lg px-2.5 py-1">
-                        {category.note}
-                      </span>
-                    )}
+                    <a
+                      href={`/${CATEGORY_ID_TO_HUB_SLUG[category.id]}`}
+                      onClick={(e) => handleCardClick(e, CATEGORY_ID_TO_HUB_SLUG[category.id])}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#1F2A44]/80 dark:text-[#F2C94C] hover:underline underline-offset-4"
+                    >
+                      <span>Open {category.name} Hub</span>
+                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                    </a>
                   </div>
 
                   {/* Responsive Grid: 4 columns on desktop (lg:grid-cols-4), 3 on tablet (md:grid-cols-3), 2 on mobile (grid-cols-2) */}

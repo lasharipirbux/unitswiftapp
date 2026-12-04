@@ -1,5 +1,16 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, Landmark, Scale, Ruler, Thermometer } from 'lucide-react';
+import {
+  ArrowRight,
+  Landmark,
+  Scale,
+  Ruler,
+  Thermometer,
+  Droplets,
+  Gauge,
+  HardDrive,
+  Activity,
+  Clock,
+} from 'lucide-react';
 import {
   CategoryPageConfig,
   CategoryPageIconKey,
@@ -16,6 +27,11 @@ const CATEGORY_PAGE_ICONS: Record<CategoryPageIconKey, React.ComponentType<{ cla
   weight: Scale,
   length: Ruler,
   temperature: Thermometer,
+  volume: Droplets,
+  speed: Gauge,
+  data: HardDrive,
+  pressure: Activity,
+  time: Clock,
 };
 
 export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryPage, navigate }) => {
@@ -100,6 +116,45 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryPage, naviga
               />
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* Category Guide & Key Benchmark Reference Table */}
+      <section className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 overflow-hidden">
+        <div className="p-6 sm:p-8 space-y-4 border-b border-[#1F2A44]/10 dark:border-white/10">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1F2A44] dark:text-white">
+            About {categoryPage.heading}
+          </h2>
+          <p className="text-sm sm:text-base text-[#1F2A44]/85 dark:text-slate-300 leading-relaxed">
+            {categoryPage.guideDetails}
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-[#1F2A44]/10 dark:border-white/10 bg-[#F6F8FA] dark:bg-[#0F1626]/70 text-xs font-semibold text-[#1F2A44] dark:text-slate-300">
+                <th className="py-3 px-6 sm:px-8">Unit / Benchmark</th>
+                <th className="py-3 px-6 sm:px-8">Exact Equivalent</th>
+                <th className="py-3 px-6 sm:px-8">Common Use</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#1F2A44]/10 dark:divide-white/10 text-sm">
+              {categoryPage.benchmarks.map((row) => (
+                <tr key={row.label} className="hover:bg-[#F6F8FA]/60 dark:hover:bg-[#0F1626]/40">
+                  <td className="py-3 px-6 sm:px-8 font-semibold text-[#1F2A44] dark:text-white">
+                    {row.label}
+                  </td>
+                  <td className="py-3 px-6 sm:px-8 font-mono-tabular font-semibold text-[#1F2A44] dark:text-[#F2C94C]">
+                    {row.equivalent}
+                  </td>
+                  <td className="py-3 px-6 sm:px-8 text-[#1F2A44]/75 dark:text-slate-300">
+                    {row.context}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </div>

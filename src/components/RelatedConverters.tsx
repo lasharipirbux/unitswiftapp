@@ -6,7 +6,6 @@ import {
   UNITS,
   formatConvertedNumber,
 } from '../data/converters';
-import { RICH_CONVERTER_CONTENT } from '../data/richConverterContent';
 
 interface RelatedConvertersProps {
   currentConverter: ConverterPageConfig;
@@ -43,7 +42,6 @@ export function getReverseConverter(currentConverter: ConverterPageConfig): Conv
 
 export function getRelatedConvertersForPage(currentConverter: ConverterPageConfig): ConverterPageConfig[] {
   const currentDim = getDimensionKey(currentConverter);
-  const richRelatedSlugs = RICH_CONVERTER_CONTENT[currentConverter.slug]?.relatedSlugs || [];
   const reverseConverter = getReverseConverter(currentConverter);
 
   const candidates = CONVERTERS.filter((c) => c.slug !== currentConverter.slug);
@@ -67,10 +65,6 @@ export function getRelatedConvertersForPage(currentConverter: ConverterPageConfi
       c.toUnitId === currentConverter.fromUnitId;
     if (sharesUnit) {
       score += 300;
-    }
-    const richIndex = richRelatedSlugs.indexOf(c.slug);
-    if (richIndex !== -1) {
-      score += 100 - richIndex * 10;
     }
     if (c.popular) {
       score += 25;

@@ -9,7 +9,6 @@ import {
   Copy,
   Check,
 } from 'lucide-react';
-import { jsPDF } from 'jspdf';
 import { UnitDefinition, formatConvertedNumber } from '../data/converters';
 
 interface BulkConvertToolProps {
@@ -131,9 +130,10 @@ export const BulkConvertTool: React.FC<BulkConvertToolProps> = ({
     URL.revokeObjectURL(url);
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     if (parsedRows.length === 0) return;
 
+    const { jsPDF } = await import('jspdf');
     const doc = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
@@ -463,7 +463,7 @@ export const BulkConvertTool: React.FC<BulkConvertToolProps> = ({
                 Paste numbers on the left or upload a CSV file to see instant bulk conversions.
               </div>
             ) : (
-              <div className="max-h-64 overflow-y-auto">
+              <div className="max-h-64 overflow-y-auto overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead className="sticky top-0 bg-[#F6F8FA] dark:bg-[#151F33] border-b border-[#1F2A44]/10 dark:border-white/10 text-xs font-semibold text-[#1F2A44]/75 dark:text-slate-300">
                     <tr>

@@ -4,12 +4,17 @@ import { CONVERTERS, CATEGORIES, CategoryId } from '../data/converters';
 import { CATEGORY_PAGES, CategoryPageConfig } from '../data/categoryPages';
 import { LogoMark } from './LogoMark';
 
-const CATEGORY_TO_PAGE_MAP: Partial<Record<CategoryId, CategoryPageConfig>> = {
+const CATEGORY_TO_PAGE_MAP: Record<CategoryId, CategoryPageConfig> = {
   area: CATEGORY_PAGES[0],
   local: CATEGORY_PAGES[0],
   weight: CATEGORY_PAGES[1],
   length: CATEGORY_PAGES[2],
   temperature: CATEGORY_PAGES[3],
+  volume: CATEGORY_PAGES[4],
+  speed: CATEGORY_PAGES[5],
+  data: CATEGORY_PAGES[6],
+  pressure: CATEGORY_PAGES[7],
+  time: CATEGORY_PAGES[8],
 };
 
 interface BeforeInstallPromptEvent extends Event {
@@ -401,7 +406,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       : 'text-[#1F2A44] dark:text-slate-200 hover:bg-[#E2E8F0]/60 dark:hover:bg-white/10'
                   }`}
                 >
-                  {catPage.name}
+                  {catPage.shortName}
                 </a>
               );
             })}

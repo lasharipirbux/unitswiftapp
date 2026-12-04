@@ -13,12 +13,10 @@ interface SitemapEntry {
   priority: string;
 }
 
+const CONTENT_LASTMOD = '2026-12-03';
+
 function getTodayDateString(): string {
-  const now = new Date();
-  const year = now.getUTCFullYear();
-  const month = String(now.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(now.getUTCDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return CONTENT_LASTMOD;
 }
 
 function escapeXml(value: string): string {

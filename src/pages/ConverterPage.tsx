@@ -14,7 +14,7 @@ import {
   formatConvertedNumber,
 } from '../data/converters';
 import { getCategoryPageForConverter } from '../data/categoryPages';
-import { RICH_CONVERTER_CONTENT } from '../data/richConverterContent';
+import type { RichConverterContent } from '../data/richConverterContent';
 import {
   RelatedConverters,
   getRelatedConvertersForPage,
@@ -22,11 +22,11 @@ import {
 } from '../components/RelatedConverters';
 import { PopularPakistaniConverters } from '../components/PopularPakistaniConverters';
 import { BulkConvertTool } from '../components/BulkConvertTool';
-import { ContentSection } from '../components/ContentSection';
 
 interface ConverterPageProps {
   converter: ConverterPageConfig;
   initialInput?: string;
+  initialRichContent?: RichConverterContent;
   navigate: (to: string, options?: { preserveInput?: string; scrollToId?: string }) => void;
 }
 
@@ -34,7 +34,7 @@ const TABLE_VALUES = [1, 5, 10, 25, 50, 100];
 const LAND_UNIT_IDS = new Set(['marla', 'kanal', 'sqft', 'sqm', 'sqyd', 'acre', 'hectare', 'gaz', 'cent']);
 const LAND_MARLA_TABLE_VALUES = [1, 3, 5, 10, 20, 25, 50, 100];
 const LAND_GENERAL_TABLE_VALUES = [1, 3, 5, 10, 25, 50, 100];
-const QUICK_REF_STANDARD_VALUES = [1, 5, 10, 25, 50, 100, 500, 1000];
+const QUICK_REF_STANDARD_VALUES = [0.5, 2, 3, 15, 20, 75, 250, 500, 1000];
 const US_CUSTOM_QUICK_REF_SLUGS = new Set([
   'pounds-to-kg',
   'gallon-to-liter',
@@ -43,15 +43,60 @@ const US_CUSTOM_QUICK_REF_SLUGS = new Set([
   'ounce-to-gram',
 ]);
 
+let richContentCache: Record<string, RichConverterContent> | null = null;
+
+function readInitialRichFromDom(slug: string): RichConverterContent | undefined {
+  if (typeof document === 'undefined') return undefined;
+  try {
+    const el = document.getElementById('initial-rich-content');
+    if (!el || !el.textContent) return undefined;
+    const parsed = JSON.parse(el.textContent) as { slug?: string; data?: RichConverterContent };
+    if (parsed && parsed.slug === slug && parsed.data) {
+      return parsed.data;
+    }
+  } catch {
+    // Ignore DOM JSON parse errors
+  }
+  return undefined;
+}
+
 export const ConverterPage: React.FC<ConverterPageProps> = ({
   converter,
   initialInput,
+  initialRichContent,
   navigate,
 }) => {
   const [inputValue, setInputValue] = useState<string>(initialInput || '1');
   const [isReversedInPlace, setIsReversedInPlace] = useState<boolean>(false);
   const [swapRotation, setSwapRotation] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
+  const [loadedRichMap, setLoadedRichMap] = useState<Record<string, RichConverterContent> | null>(
+    () => richContentCache
+  );
+
+  const activeRichContent = useMemo(() => {
+    if (initialRichContent) return initialRichContent;
+    if (loadedRichMap?.[converter.slug]) return loadedRichMap[converter.slug];
+    return readInitialRichFromDom(converter.slug);
+  }, [converter.slug, initialRichContent, loadedRichMap]);
+
+  useEffect(() => {
+    if (loadedRichMap?.[converter.slug]) return;
+    let cancelled = false;
+    import('../data/richConverterContent')
+      .then((mod) => {
+        richContentCache = mod.RICH_CONVERTER_CONTENT;
+        if (!cancelled) {
+          setLoadedRichMap(mod.RICH_CONVERTER_CONTENT);
+        }
+      })
+      .catch(() => {
+        // Ignore dynamic chunk load error
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [converter.slug, loadedRichMap]);
 
   // Sync when converter route changes
   useEffect(() => {
@@ -478,11 +523,8 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
         />
       )}
 
-      {/* Reusable ContentSection block below the calculator */}
-      <ContentSection converter={converter} />
-
-      {converter.slug === 'marla-to-sqft' ? (() => {
-        const rich = RICH_CONVERTER_CONTENT['marla-to-sqft'];
+      {converter.slug === 'marla-to-sqft' && activeRichContent ? (() => {
+        const rich = activeRichContent;
         const refMarlaValues = [1, 2, 3, 5, 7, 10, 12, 20, 25, 50, 100, 500, 1000];
         const commonPlotSizes = [
           {
@@ -699,8 +741,8 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
             </section>
           </article>
         );
-      })() : converter.slug === 'kanal-to-marla' ? (() => {
-        const rich = RICH_CONVERTER_CONTENT['kanal-to-marla'];
+      })() : converter.slug === 'kanal-to-marla' && activeRichContent ? (() => {
+        const rich = activeRichContent;
         const kanalTableValues = [1, 2, 3, 5, 10];
 
         return (
@@ -853,67 +895,9 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
         );
       })() : (
         <>
-          {/* Small Table of 8 Common Values for that Unit Pair */}
-          <div className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#1F2A44]/10 dark:border-white/10 flex items-center justify-between">
-              <div>
-                <h2 className="text-base font-bold text-[#1F2A44] dark:text-white">
-                  Common {activeFromUnit?.pluralName} to {activeToUnit?.pluralName} Conversion Table
-                </h2>
-                <p className="text-xs text-[#1F2A44]/65 dark:text-slate-400">
-                  9 common reference values for {activeFromUnit?.symbol} to {activeToUnit?.symbol}
-                </p>
-              </div>
-              <span className="text-xs font-mono-tabular text-[#1F2A44]/60 dark:text-slate-400">
-                {activeFromUnit?.symbol} → {activeToUnit?.symbol}
-              </span>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-[#1F2A44]/10 dark:border-white/10 bg-[#F6F8FA]/60 dark:bg-[#0F1626]/60 text-xs font-semibold text-[#1F2A44]/70 dark:text-slate-300">
-                    <th className="py-3 px-6">{activeFromUnit?.pluralName} ({activeFromUnit?.symbol})</th>
-                    <th className="py-3 px-6 text-right">{activeToUnit?.pluralName} ({activeToUnit?.symbol})</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#1F2A44]/10 dark:divide-white/10 text-sm font-mono-tabular">
-                  {[1, 2, 5, 10, 25, 50, 100, 500, 1000].map((val) => {
-                    const rowConverted = formatConvertedNumber(activeConvertFn(val));
-                    const isSelected = parseFloat(inputValue) === val;
-
-                    return (
-                      <tr
-                        key={val}
-                        onClick={() => setInputValue(String(val))}
-                        className={`cursor-pointer transition-colors ${
-                          isSelected
-                            ? 'bg-[#F2C94C]/20 dark:bg-[#F2C94C]/15 font-semibold'
-                            : 'hover:bg-[#F6F8FA] dark:hover:bg-[#0F1626]/60'
-                        }`}
-                        title={`Click to load ${val} ${activeFromUnit?.symbol} into calculator`}
-                      >
-                        <td className="py-3 px-6 text-[#1F2A44] dark:text-white">
-                          {val} {activeFromUnit?.symbol}
-                        </td>
-                        <td className="py-3 px-6 text-right font-semibold text-[#1F2A44] dark:text-[#F2C94C]">
-                          {rowConverted} {activeToUnit?.symbol}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="px-6 py-3 bg-[#F6F8FA]/60 dark:bg-[#0F1626]/50 border-t border-[#1F2A44]/10 dark:border-white/10 text-xs text-[#1F2A44]/60 dark:text-slate-400">
-              Click any row above to set the input value to that measurement.
-            </div>
-          </div>
-
           {/* RICH ~500-WORD CONTENT SECTION (FOR ALL OTHER CONVERTER PAGES) */}
-          {RICH_CONVERTER_CONTENT[converter.slug] && (() => {
-            const rich = RICH_CONVERTER_CONTENT[converter.slug];
+          {activeRichContent && (() => {
+            const rich = activeRichContent;
             const fromU = UNITS[converter.fromUnitId];
             const toU = UNITS[converter.toUnitId];
 
@@ -1175,11 +1159,13 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
         navigate={navigate}
       />
 
-      {/* POPULAR PAKISTANI CONVERTERS SECTION (6 Key Local Links) */}
-      <PopularPakistaniConverters
-        currentSlug={converter.slug}
-        navigate={navigate}
-      />
+      {/* POPULAR PAKISTANI CONVERTERS SECTION (On relevant local/area/weight pages) */}
+      {(converter.category === 'local' || converter.category === 'area' || converter.category === 'weight') && (
+        <PopularPakistaniConverters
+          currentSlug={converter.slug}
+          navigate={navigate}
+        />
+      )}
     </div>
   );
 };

@@ -11,7 +11,7 @@ if ('serviceWorker' in navigator) {
         .keys()
         .then((keys) => {
           keys.forEach((key) => {
-            if (key !== 'unitswift-pwa-v3-105') {
+            if (key !== 'unitswift-pwa-v4-157') {
               caches.delete(key);
             }
           });

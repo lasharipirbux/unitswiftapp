@@ -206,6 +206,7 @@ export function renderRouteBodyHtml(rawPath: string): string {
   } else if (activeConverter) {
     pageNode = React.createElement(ConverterPage, {
       converter: activeConverter,
+      initialRichContent: RICH_CONVERTER_CONTENT[activeConverter.slug],
       navigate: noopNavigate,
     });
   } else if (currentPath === '/bulk-converter') {
@@ -379,7 +380,22 @@ export function injectRouteMeta(html: string, rawPath: string, includePrerendere
     out = out.replace('</head>', `${extraScripts.join('\n')}\n  </head>`);
   }
 
+  out = out.replace(/<script\s+id="initial-rich-content"[^>]*>[\s\S]*?<\/script>\s*/g, '');
+
   if (includePrerenderedBody) {
+    const slug = normalizeRoutePath(rawPath).slice(1);
+    const activeConverter = slug ? findConverterBySlug(slug) : undefined;
+    if (activeConverter && RICH_CONVERTER_CONTENT[activeConverter.slug]) {
+      const payload = safeJsonLd({
+        slug: activeConverter.slug,
+        data: RICH_CONVERTER_CONTENT[activeConverter.slug],
+      });
+      out = out.replace(
+        '</head>',
+        `    <script id="initial-rich-content" type="application/json">${payload}</script>\n  </head>`
+      );
+    }
+
     const renderedHtml = renderRouteBodyHtml(rawPath);
     out = out.replace('<div id="root"></div>', () => `<div id="root">${renderedHtml}</div>`);
   }
