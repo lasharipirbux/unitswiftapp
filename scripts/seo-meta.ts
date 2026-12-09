@@ -10,7 +10,7 @@ import { Layout } from '../src/components/Layout';
 import { HomePage } from '../src/pages/HomePage';
 import { CategoryPage } from '../src/pages/CategoryPage';
 import { ConverterPage } from '../src/pages/ConverterPage';
-import { BulkConverterPage } from '../src/pages/BulkConverterPage';
+import { BulkConverterPage, BULK_CONVERTER_FAQS } from '../src/pages/BulkConverterPage';
 import {
   AboutPage,
   ContactPage,
@@ -83,6 +83,7 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
         { name: 'Home', path: '/' },
         { name: categoryPage.heading, path: `/${categoryPage.slug}` },
       ],
+      faqs: categoryPage.faqs,
     };
   }
 
@@ -115,6 +116,7 @@ export function resolveRouteMeta(rawPath: string): RouteMeta {
         { name: 'Home', path: '/' },
         { name: 'Bulk Convert (CSV)', path: '/bulk-converter' },
       ],
+      faqs: BULK_CONVERTER_FAQS,
     };
   }
 

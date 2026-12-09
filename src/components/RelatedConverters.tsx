@@ -40,7 +40,79 @@ export function getReverseConverter(currentConverter: ConverterPageConfig): Conv
   );
 }
 
+// Curated 4-6 related converter links for the 20 previously low-linked pages
+// and closely related donor converters so every target receives 2-3+ extra internal links.
+const CURATED_RELATED_SLUGS: Record<string, string[]> = {
+  // 20 target pages (4-6 closely related converters, including reverse converter)
+  'inch-to-meter': ['meter-to-inch', 'inch-to-cm', 'cm-to-inch', 'feet-to-meter', 'meter-to-feet'],
+  'meter-to-inch': ['inch-to-meter', 'meter-to-feet', 'feet-to-meter', 'meter-to-cm', 'cm-to-inch'],
+  'gram-to-masha': ['masha-to-gram', 'gram-to-ratti', 'ratti-to-gram', 'gram-to-tola', 'tola-to-gram'],
+  'gram-to-ratti': ['ratti-to-gram', 'gram-to-masha', 'masha-to-gram', 'gram-to-carat', 'tola-to-gram'],
+  'seer-to-grams': ['grams-to-seer', 'seer-to-kg', 'kg-to-seer', 'seer-to-pounds', 'maund-to-kg'],
+  'grams-to-seer': ['seer-to-grams', 'kg-to-seer', 'seer-to-kg', 'gram-to-kg', 'pounds-to-seer'],
+  'maund-to-pounds': ['pounds-to-maund', 'maund-to-kg', 'kg-to-maund', 'seer-to-pounds', 'pounds-to-kg'],
+  'pounds-to-maund': ['maund-to-pounds', 'kg-to-maund', 'maund-to-kg', 'pounds-to-seer', 'pounds-to-kg'],
+  'stone-to-kg': ['kg-to-stone', 'stone-to-pounds', 'pounds-to-stone', 'kg-to-pounds', 'pounds-to-kg'],
+  'kg-to-stone': ['stone-to-kg', 'pounds-to-stone', 'stone-to-pounds', 'kg-to-pounds', 'pounds-to-kg'],
+  'stone-to-pounds': ['pounds-to-stone', 'stone-to-kg', 'kg-to-stone', 'pounds-to-kg', 'kg-to-pounds'],
+  'pounds-to-stone': ['stone-to-pounds', 'kg-to-stone', 'stone-to-kg', 'pounds-to-kg', 'pounds-to-maund'],
+  'gaz-to-inches': ['inches-to-gaz', 'gaz-to-yards', 'yards-to-gaz', 'gaz-to-feet', 'gaz-to-meter'],
+  'inches-to-gaz': ['gaz-to-inches', 'yards-to-gaz', 'gaz-to-yards', 'feet-to-gaz', 'yard-to-inch', 'yard-to-feet'],
+  'gaz-to-yards': ['yards-to-gaz', 'gaz-to-inches', 'inches-to-gaz', 'gaz-to-feet', 'yard-to-cm', 'cm-to-yard'],
+  'yards-to-gaz': ['gaz-to-yards', 'inches-to-gaz', 'gaz-to-inches', 'feet-to-gaz', 'cm-to-yard', 'yard-to-cm'],
+  'psi-to-bar': ['bar-to-psi', 'kg-to-pounds', 'pounds-to-kg', 'kmh-to-ms', 'ms-to-kmh'],
+  'bar-to-psi': ['psi-to-bar', 'pounds-to-kg', 'kg-to-pounds', 'ms-to-kmh', 'kmh-to-ms'],
+  'tbsp-to-tsp': ['tsp-to-tbsp', 'tbsp-to-ml', 'tsp-to-ml', 'cup-to-ml', 'ml-to-cup'],
+  'tsp-to-tbsp': ['tbsp-to-tsp', 'tsp-to-ml', 'tbsp-to-ml', 'cup-to-ml', 'ml-to-cup'],
+
+  // Closely related existing donor pages linking TO the 20 targets (<= 6 links each)
+  'inch-to-cm': ['cm-to-inch', 'inch-to-feet', 'inch-to-mm', 'inch-to-meter', 'meter-to-inch', 'cm-to-feet'],
+  'cm-to-inch': ['inch-to-cm', 'cm-to-feet', 'cm-to-meter', 'inch-to-meter', 'meter-to-inch', 'mm-to-cm'],
+  'inch-to-feet': ['feet-to-inch', 'inch-to-cm', 'feet-to-meter', 'inch-to-meter', 'meter-to-inch', 'yard-to-inch'],
+  'gaz-to-feet': ['feet-to-gaz', 'gaz-to-meter', 'gaz-to-inches', 'gaz-to-yards', 'inches-to-gaz', 'feet-to-meter'],
+  'feet-to-gaz': ['gaz-to-feet', 'meter-to-gaz', 'inches-to-gaz', 'yards-to-gaz', 'gaz-to-yards', 'feet-to-yard'],
+  'gaz-to-meter': ['meter-to-gaz', 'gaz-to-feet', 'gaz-to-inches', 'gaz-to-yards', 'yards-to-gaz', 'yard-to-meter'],
+  'meter-to-gaz': ['gaz-to-meter', 'feet-to-gaz', 'inches-to-gaz', 'yards-to-gaz', 'gaz-to-inches', 'meter-to-yard'],
+  'tola-to-gram': ['gram-to-tola', 'tola-to-kg', 'gram-to-masha', 'gram-to-ratti', 'masha-to-gram', 'ratti-to-gram'],
+  'gram-to-tola': ['tola-to-gram', 'gram-to-masha', 'gram-to-ratti', 'gram-to-carat', 'kg-to-tola', 'tola-to-carat'],
+  'masha-to-gram': ['gram-to-masha', 'ratti-to-gram', 'gram-to-ratti', 'tola-to-gram', 'gram-to-tola', 'gram-to-carat'],
+  'ratti-to-gram': ['gram-to-ratti', 'masha-to-gram', 'gram-to-masha', 'tola-to-gram', 'carat-to-gram', 'gram-to-carat'],
+  'seer-to-kg': ['kg-to-seer', 'seer-to-grams', 'grams-to-seer', 'seer-to-pounds', 'maund-to-kg', 'kg-to-maund'],
+  'kg-to-seer': ['seer-to-kg', 'grams-to-seer', 'seer-to-grams', 'kg-to-maund', 'pounds-to-seer', 'maund-to-kg'],
+  'seer-to-pounds': ['pounds-to-seer', 'seer-to-kg', 'seer-to-grams', 'maund-to-pounds', 'pounds-to-maund', 'kg-to-pounds'],
+  'maund-to-kg': ['kg-to-maund', 'maund-to-pounds', 'pounds-to-maund', 'seer-to-kg', 'kg-to-seer', 'kg-to-pounds'],
+  'kg-to-maund': ['maund-to-kg', 'pounds-to-maund', 'maund-to-pounds', 'kg-to-seer', 'seer-to-kg', 'pounds-to-kg'],
+  'pounds-to-seer': ['seer-to-pounds', 'pounds-to-maund', 'maund-to-pounds', 'kg-to-seer', 'grams-to-seer', 'seer-to-grams'],
+  'kg-to-pounds': ['pounds-to-kg', 'kg-to-stone', 'stone-to-kg', 'kg-to-gram', 'pounds-to-grams', 'kg-to-ounce'],
+  'pounds-to-kg': ['kg-to-pounds', 'pounds-to-stone', 'stone-to-pounds', 'pounds-to-ounce', 'pounds-to-grams', 'kg-to-stone'],
+  'ton-to-kg': ['kg-to-ton', 'ton-to-pounds', 'stone-to-kg', 'kg-to-stone', 'kg-to-pounds', 'pounds-to-kg'],
+  'ton-to-pounds': ['ton-to-kg', 'kg-to-ton', 'stone-to-pounds', 'pounds-to-stone', 'maund-to-pounds', 'pounds-to-maund'],
+  'kmh-to-ms': ['ms-to-kmh', 'kmh-to-mph', 'ms-to-knots', 'psi-to-bar', 'bar-to-psi'],
+  'ms-to-kmh': ['kmh-to-ms', 'ms-to-knots', 'knots-to-kmh', 'psi-to-bar', 'bar-to-psi'],
+  'knots-to-kmh': ['ms-to-knots', 'kmh-to-ms', 'ms-to-kmh', 'psi-to-bar', 'bar-to-psi'],
+  'tbsp-to-ml': ['tsp-to-ml', 'tbsp-to-tsp', 'tsp-to-tbsp', 'cup-to-ml', 'ml-to-cup'],
+  'tsp-to-ml': ['tbsp-to-ml', 'tsp-to-tbsp', 'tbsp-to-tsp', 'cup-to-ml', 'ml-to-cup'],
+  'cup-to-ml': ['ml-to-cup', 'tbsp-to-ml', 'tsp-to-ml', 'tbsp-to-tsp', 'tsp-to-tbsp'],
+};
+
 export function getRelatedConvertersForPage(currentConverter: ConverterPageConfig): ConverterPageConfig[] {
+  const curatedSlugs = CURATED_RELATED_SLUGS[currentConverter.slug];
+  if (curatedSlugs && curatedSlugs.length > 0) {
+    const bySlug = new Map(CONVERTERS.map((c) => [c.slug, c]));
+    const uniqueCurated: ConverterPageConfig[] = [];
+    const seenCurated = new Set<string>([currentConverter.slug]);
+    for (const targetSlug of curatedSlugs) {
+      if (seenCurated.has(targetSlug)) continue;
+      const target = bySlug.get(targetSlug);
+      if (target) {
+        seenCurated.add(targetSlug);
+        uniqueCurated.push(target);
+        if (uniqueCurated.length === 6) break;
+      }
+    }
+    return uniqueCurated;
+  }
+
   const currentDim = getDimensionKey(currentConverter);
   const reverseConverter = getReverseConverter(currentConverter);
 
@@ -99,6 +171,7 @@ export const RelatedConverters: React.FC<RelatedConvertersProps> = ({
     () => getRelatedConvertersForPage(currentConverter),
     [currentConverter]
   );
+  const hasCuratedLinks = Boolean(CURATED_RELATED_SLUGS[currentConverter.slug]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -155,7 +228,9 @@ export const RelatedConverters: React.FC<RelatedConvertersProps> = ({
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#1F2A44]/40 dark:text-slate-400 group-hover:text-[#1F2A44] dark:group-hover:text-[#F2C94C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                 </div>
                 <h3 className="text-sm font-bold text-[#1F2A44] dark:text-white group-hover:text-[#1F2A44] dark:group-hover:text-[#F2C94C] group-hover:underline decoration-[#F2C94C] decoration-2 underline-offset-4 transition-colors leading-snug">
-                  {item.title}
+                  {hasCuratedLinks
+                    ? `Convert ${fromU?.pluralName || item.fromUnitId} to ${toU?.pluralName || item.toUnitId}`
+                    : item.title}
                 </h3>
               </div>
 

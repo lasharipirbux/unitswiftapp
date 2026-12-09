@@ -157,6 +157,83 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryPage, naviga
           </table>
         </div>
       </section>
+
+      {categoryPage.workedExample && (
+        <section className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 p-6 sm:p-8 space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1F2A44] dark:text-white">
+            {categoryPage.workedExample.title}
+          </h2>
+
+          <div className="p-4 rounded-xl bg-[#F6F8FA] dark:bg-[#0F1626] border border-[#1F2A44]/15 dark:border-white/15">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#1F2A44]/65 dark:text-slate-400 mb-1">
+              Conversion Formula
+            </span>
+            <code className="text-base sm:text-lg font-bold font-mono-tabular text-[#1F2A44] dark:text-[#F2C94C]">
+              {categoryPage.workedExample.formula}
+            </code>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[#F2C94C]/15 dark:bg-[#19253D] border border-[#F2C94C]/50 dark:border-[#F2C94C]/30 space-y-1.5">
+            <h3 className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-[#F2C94C]">
+              Step-by-Step Calculation
+            </h3>
+            <p className="text-sm text-[#1F2A44]/90 dark:text-slate-200 leading-relaxed">
+              {categoryPage.workedExample.explanation}
+            </p>
+          </div>
+        </section>
+      )}
+
+      {categoryPage.referenceList && (
+        <section className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 p-6 sm:p-8 space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1F2A44] dark:text-white">
+            {categoryPage.referenceList.title}
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {categoryPage.referenceList.items.map((item) => (
+              <li
+                key={item.label}
+                className="p-4 rounded-xl bg-[#F6F8FA] dark:bg-[#0F1626] border border-[#1F2A44]/10 dark:border-white/10 space-y-1"
+              >
+                <span className="block text-sm font-bold font-mono-tabular text-[#1F2A44] dark:text-[#F2C94C]">
+                  {item.label}
+                </span>
+                <span className="block text-xs text-[#1F2A44]/75 dark:text-slate-300 leading-relaxed">
+                  {item.detail}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {categoryPage.referenceList.note && (
+            <p className="text-xs sm:text-sm font-medium text-[#1F2A44]/85 dark:text-[#F2C94C] bg-[#F2C94C]/15 dark:bg-[#F2C94C]/10 border border-[#F2C94C]/45 rounded-xl px-4 py-3">
+              {categoryPage.referenceList.note}
+            </p>
+          )}
+        </section>
+      )}
+
+      {categoryPage.faqs && categoryPage.faqs.length > 0 && (
+        <section className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 p-6 sm:p-8 space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1F2A44] dark:text-white">
+            Frequently Asked Questions (FAQs)
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {categoryPage.faqs.map((faq, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-xl bg-[#F6F8FA] dark:bg-[#0F1626] border border-[#1F2A44]/10 dark:border-white/10 space-y-2"
+              >
+                <h3 className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-white">
+                  {faq.question}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#1F2A44]/80 dark:text-slate-300 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 };

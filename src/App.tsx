@@ -3,7 +3,7 @@ import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { CategoryPage } from './pages/CategoryPage';
 import { ConverterPage } from './pages/ConverterPage';
-import { BulkConverterPage } from './pages/BulkConverterPage';
+import { BulkConverterPage, BULK_CONVERTER_FAQS } from './pages/BulkConverterPage';
 import { AboutPage, ContactPage, PrivacyPolicyPage, TermsPage, DisclaimerPage } from './pages/InfoPages';
 import { CATEGORIES, CONVERTERS, findConverterBySlug, getConverterSeoTitle, getConverterSeoDescription } from './data/converters';
 import { findCategoryPageBySlug, getCategoryPageForConverter } from './data/categoryPages';
@@ -262,6 +262,7 @@ export default function App() {
           { name: 'Home', path: '/' },
           { name: activeCategoryPage.heading, path: `/${activeCategoryPage.slug}` },
         ],
+        faqs: activeCategoryPage.faqs,
       });
     } else if (activeConverter) {
       const richContent = richMap?.[activeConverter.slug] || readInitialRichEntry(activeConverter.slug);
@@ -289,6 +290,7 @@ export default function App() {
           { name: 'Home', path: '/' },
           { name: 'Bulk Convert (CSV)', path: '/bulk-converter' },
         ],
+        faqs: BULK_CONVERTER_FAQS,
       });
     } else if (currentPath === '/about') {
       updatePageSEO({

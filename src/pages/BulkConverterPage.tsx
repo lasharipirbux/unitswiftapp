@@ -275,6 +275,127 @@ export const BulkConverterPage: React.FC<BulkConverterPageProps> = ({ navigate }
         convertFn={convertFn}
         collapsible={false}
       />
+
+      {/* Intro Overview */}
+      <section className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 p-6 sm:p-8 space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1F2A44] dark:text-white">
+          About the Bulk CSV Converter
+        </h2>
+        <p className="text-sm sm:text-base text-[#1F2A44]/85 dark:text-slate-300 leading-relaxed">
+          The Bulk CSV Converter translates entire columns of numbers between compatible measurement units in a single pass. Shop owners pricing imported wholesale inventory, students processing lab datasets, and engineers checking survey spreadsheets save time by converting dozens or hundreds of entries together instead of one by one. Results update instantly in a preview table ready for CSV download, PDF export, or clipboard copy.
+        </p>
+      </section>
+
+      {/* 3-Step How to Use Guide + Tiny Sample */}
+      <section className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 p-6 sm:p-8 space-y-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1F2A44] dark:text-white">
+          How to Use the Bulk Unit Converter
+        </h2>
+
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <li className="p-4 rounded-xl bg-[#F6F8FA] dark:bg-[#0F1626] border border-[#1F2A44]/10 dark:border-white/10 space-y-1.5">
+            <span className="inline-block text-xs font-bold font-mono-tabular uppercase tracking-wider text-[#1F2A44] dark:text-[#F2C94C]">
+              Step 1
+            </span>
+            <h3 className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-white">
+              Prepare a CSV with one value per row
+            </h3>
+            <p className="text-xs sm:text-sm text-[#1F2A44]/75 dark:text-slate-300 leading-relaxed">
+              Export a <code className="font-mono-tabular">.csv</code> or <code className="font-mono-tabular">.txt</code> file from Excel or Google Sheets with one number on each line, or copy a column directly.
+            </p>
+          </li>
+
+          <li className="p-4 rounded-xl bg-[#F6F8FA] dark:bg-[#0F1626] border border-[#1F2A44]/10 dark:border-white/10 space-y-1.5">
+            <span className="inline-block text-xs font-bold font-mono-tabular uppercase tracking-wider text-[#1F2A44] dark:text-[#F2C94C]">
+              Step 2
+            </span>
+            <h3 className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-white">
+              Choose the from-unit and to-unit
+            </h3>
+            <p className="text-xs sm:text-sm text-[#1F2A44]/75 dark:text-slate-300 leading-relaxed">
+              Pick a measurement group above (for example Weight &amp; Mass) and set <strong>From Unit</strong> to Kilograms (kg) and <strong>To Unit</strong> to Pounds (lb).
+            </p>
+          </li>
+
+          <li className="p-4 rounded-xl bg-[#F6F8FA] dark:bg-[#0F1626] border border-[#1F2A44]/10 dark:border-white/10 space-y-1.5">
+            <span className="inline-block text-xs font-bold font-mono-tabular uppercase tracking-wider text-[#1F2A44] dark:text-[#F2C94C]">
+              Step 3
+            </span>
+            <h3 className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-white">
+              Upload and download the converted file
+            </h3>
+            <p className="text-xs sm:text-sm text-[#1F2A44]/75 dark:text-slate-300 leading-relaxed">
+              Click <strong>Upload CSV</strong> (or paste values), verify the live table, and click <strong>Download CSV</strong> (or <strong>Download PDF</strong>) to save results.
+            </p>
+          </li>
+        </ol>
+
+        <div className="p-5 rounded-xl bg-[#F2C94C]/15 dark:bg-[#19253D] border border-[#F2C94C]/50 dark:border-[#F2C94C]/30 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-[#F2C94C]">
+            Sample Example: Converting 5 kg, 10 kg, and 25 kg to Pounds
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-mono-tabular">
+            <div className="p-3.5 rounded-lg bg-white dark:bg-[#0F1626] border border-[#1F2A44]/15 dark:border-white/15 space-y-1">
+              <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#1F2A44]/65 dark:text-slate-400">
+                Sample Input (CSV rows in kg)
+              </span>
+              <pre className="text-[#1F2A44] dark:text-white leading-relaxed">{`5\n10\n25`}</pre>
+            </div>
+            <div className="p-3.5 rounded-lg bg-white dark:bg-[#0F1626] border border-[#1F2A44]/15 dark:border-white/15 space-y-1">
+              <span className="block text-[11px] font-sans font-bold uppercase tracking-wider text-[#1F2A44]/65 dark:text-slate-400">
+                Converted Output (Pounds)
+              </span>
+              <pre className="text-[#1F2A44] dark:text-[#F2C94C] font-semibold leading-relaxed">{`5 kg -> 11.0231 lb\n10 kg -> 22.0462 lb\n25 kg -> 55.1156 lb`}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="rounded-2xl bg-white dark:bg-[#151F33] border border-[#1F2A44]/15 dark:border-white/15 p-6 sm:p-8 space-y-5">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1F2A44] dark:text-white">
+          Frequently Asked Questions (FAQs)
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {BULK_CONVERTER_FAQS.map((faq) => (
+            <div
+              key={faq.question}
+              className="p-5 rounded-xl bg-[#F6F8FA] dark:bg-[#0F1626] border border-[#1F2A44]/10 dark:border-white/10 space-y-2"
+            >
+              <h3 className="text-sm sm:text-base font-bold text-[#1F2A44] dark:text-white">
+                {faq.question}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#1F2A44]/80 dark:text-slate-300 leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
+
+export const BULK_CONVERTER_FAQS: { question: string; answer: string }[] = [
+  {
+    question: 'What CSV format is needed?',
+    answer:
+      'Upload any plain .csv or .txt file with one number per row (or paste values directly into the text box). If a line has multiple columns separated by commas, semicolons, or tabs, the tool extracts the first valid number on each row and automatically skips text headers and blank lines.',
+  },
+  {
+    question: 'Is my file uploaded to a server?',
+    answer:
+      'No. Your browser reads the file locally using JavaScript, computes every row on your device, and generates the CSV or PDF download in memory. Neither your uploaded file nor your numbers ever leave your computer or phone.',
+  },
+  {
+    question: 'How many rows can I convert at once?',
+    answer:
+      'There is no fixed row cap built into the converter—all valid numeric rows in your pasted text or CSV file are processed together in your browser. Hundreds or thousands of rows convert almost immediately, limited only by your device memory.',
+  },
+  {
+    question: 'Which units are supported?',
+    answer:
+      'You can convert between 54 units across 9 measurement categories: Weight & Mass (including Tola, Masha, Ratti, Seer, Maund, kg, and pounds), Length (including Gaz, feet, meters, inches, and miles), Area & Land (Marla, Kanal, sq ft, sq meters, acres), Temperature, Volume, Speed, Digital Data, Pressure, and Time.',
+  },
+];
+
