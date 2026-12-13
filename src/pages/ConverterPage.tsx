@@ -182,6 +182,11 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
     return getCategoryPageForConverter(converter);
   }, [converter]);
 
+  const currentDimension = useMemo(() => {
+    const fromU = UNITS[converter.fromUnitId];
+    return fromU?.dimensionGroup || fromU?.category || converter.category;
+  }, [converter]);
+
   const reverseConverter = useMemo(() => getReverseConverter(converter), [converter]);
   const contextualLinks = useMemo(
     () => getRelatedConvertersForPage(converter).slice(0, 3),
@@ -564,18 +569,28 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
                 {rich.whatIsParagraphs.map((para, idx) => (
                   <p key={idx}>
                     {para}
-                    {idx === rich.whatIsParagraphs.length - 1 && inlineLink1 && inlineLink2 && (
+                    {idx === rich.whatIsParagraphs.length - 1 && inlineLink1 && (
                       <>
                         {' '}
                         {inlineLink1IsReverse ? (
-                          <>
-                            For the reverse calculation, use our {renderInlineConverterLink(inlineLink1)} converter, or check{' '}
-                            {renderInlineConverterLink(inlineLink2)} for related measurements.
-                          </>
-                        ) : (
+                          inlineLink2 ? (
+                            <>
+                              For the reverse calculation, use our {renderInlineConverterLink(inlineLink1)} converter, or check{' '}
+                              {renderInlineConverterLink(inlineLink2)} for related measurements.
+                            </>
+                          ) : (
+                            <>
+                              For the reverse calculation, use our {renderInlineConverterLink(inlineLink1)} converter.
+                            </>
+                          )
+                        ) : inlineLink2 ? (
                           <>
                             For related measurements, you can also use our {renderInlineConverterLink(inlineLink1)} converter or{' '}
                             {renderInlineConverterLink(inlineLink2)} calculator.
+                          </>
+                        ) : (
+                          <>
+                            For related measurements, you can also use our {renderInlineConverterLink(inlineLink1)} converter.
                           </>
                         )}
                       </>
@@ -912,18 +927,28 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
                     {rich.whatIsParagraphs.map((para, idx) => (
                       <p key={idx}>
                         {para}
-                        {idx === rich.whatIsParagraphs.length - 1 && inlineLink1 && inlineLink2 && (
+                        {idx === rich.whatIsParagraphs.length - 1 && inlineLink1 && (
                           <>
                             {' '}
                             {inlineLink1IsReverse ? (
-                              <>
-                                For the reverse calculation, use our {renderInlineConverterLink(inlineLink1)} converter, or check{' '}
-                                {renderInlineConverterLink(inlineLink2)} for related measurements.
-                              </>
-                            ) : (
+                              inlineLink2 ? (
+                                <>
+                                  For the reverse calculation, use our {renderInlineConverterLink(inlineLink1)} converter, or check{' '}
+                                  {renderInlineConverterLink(inlineLink2)} for related measurements.
+                                </>
+                              ) : (
+                                <>
+                                  For the reverse calculation, use our {renderInlineConverterLink(inlineLink1)} converter.
+                                </>
+                              )
+                            ) : inlineLink2 ? (
                               <>
                                 For related measurements, you can also use our {renderInlineConverterLink(inlineLink1)} converter or{' '}
                                 {renderInlineConverterLink(inlineLink2)} calculator.
+                              </>
+                            ) : (
+                              <>
+                                For related measurements, you can also use our {renderInlineConverterLink(inlineLink1)} converter.
                               </>
                             )}
                           </>
@@ -1159,13 +1184,12 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({
         navigate={navigate}
       />
 
-      {/* POPULAR PAKISTANI CONVERTERS SECTION (On relevant local/area/weight pages) */}
-      {(converter.category === 'local' || converter.category === 'area' || converter.category === 'weight') && (
-        <PopularPakistaniConverters
-          currentSlug={converter.slug}
-          navigate={navigate}
-        />
-      )}
+      {/* POPULAR PAKISTANI CONVERTERS SECTION (Same-type only; hidden automatically if none match) */}
+      <PopularPakistaniConverters
+        currentSlug={converter.slug}
+        currentDimension={currentDimension}
+        navigate={navigate}
+      />
     </div>
   );
 };

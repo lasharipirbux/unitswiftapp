@@ -206,7 +206,7 @@ export const Layout: React.FC<LayoutProps> = ({
             onMouseLeave={scheduleDesktopClose}
             className="hidden lg:flex items-center gap-0 xl:gap-0.5 whitespace-nowrap min-w-0"
           >
-            {CATEGORIES.map((cat) => {
+            {CATEGORIES.filter((cat) => cat.id !== 'local').map((cat) => {
               const isOpen = activeDesktopCategory === cat.id;
               const mappedPage = CATEGORY_TO_PAGE_MAP[cat.id];
               const isCurrentCategoryPage = Boolean(mappedPage && currentPath === `/${mappedPage.slug}`);

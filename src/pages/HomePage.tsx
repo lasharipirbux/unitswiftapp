@@ -390,13 +390,17 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, initialSearchQuery
                         <IconComponent className="w-4.5 h-4.5" />
                       </div>
                       <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1F2A44] dark:text-white">
-                        <a
-                          href={`/${CATEGORY_ID_TO_HUB_SLUG[category.id]}`}
-                          onClick={(e) => handleCardClick(e, CATEGORY_ID_TO_HUB_SLUG[category.id])}
-                          className="hover:underline decoration-[#F2C94C] decoration-2 underline-offset-4"
-                        >
-                          {category.name}
-                        </a>
+                        {category.id === 'local' ? (
+                          <span>{category.name}</span>
+                        ) : (
+                          <a
+                            href={`/${CATEGORY_ID_TO_HUB_SLUG[category.id]}`}
+                            onClick={(e) => handleCardClick(e, CATEGORY_ID_TO_HUB_SLUG[category.id])}
+                            className="hover:underline decoration-[#F2C94C] decoration-2 underline-offset-4"
+                          >
+                            {category.name}
+                          </a>
+                        )}
                       </h2>
                       {category.note && (
                         <span className="text-xs font-medium text-[#1F2A44]/75 dark:text-[#F2C94C] bg-[#F2C94C]/20 dark:bg-[#F2C94C]/10 border border-[#F2C94C]/40 rounded-lg px-2.5 py-1">
@@ -404,14 +408,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, initialSearchQuery
                         </span>
                       )}
                     </div>
-                    <a
-                      href={`/${CATEGORY_ID_TO_HUB_SLUG[category.id]}`}
-                      onClick={(e) => handleCardClick(e, CATEGORY_ID_TO_HUB_SLUG[category.id])}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#1F2A44]/80 dark:text-[#F2C94C] hover:underline underline-offset-4"
-                    >
-                      <span>Open {category.name} Hub</span>
-                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
-                    </a>
+                    {category.id !== 'local' && (
+                      <a
+                        href={`/${CATEGORY_ID_TO_HUB_SLUG[category.id]}`}
+                        onClick={(e) => handleCardClick(e, CATEGORY_ID_TO_HUB_SLUG[category.id])}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#1F2A44]/80 dark:text-[#F2C94C] hover:underline underline-offset-4"
+                      >
+                        <span>Open {category.name} Hub</span>
+                        <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
 
                   {/* Responsive Grid: 4 columns on desktop (lg:grid-cols-4), 3 on tablet (md:grid-cols-3), 2 on mobile (grid-cols-2) */}

@@ -3,22 +3,33 @@ import { ArrowUpRight } from 'lucide-react';
 
 interface PopularPakistaniConvertersProps {
   currentSlug?: string;
+  currentDimension?: string;
   navigate?: (to: string, options?: { preserveInput?: string; scrollToId?: string }) => void;
 }
 
 export const POPULAR_PAKISTANI_CONVERTERS = [
-  { slug: 'marla-to-sqft', label: 'Marla to Sqft' },
-  { slug: 'kanal-to-marla', label: 'Kanal to Marla' },
-  { slug: 'tola-to-gram', label: 'Tola to Gram' },
-  { slug: 'seer-to-kg', label: 'Seer to KG' },
-  { slug: 'maund-to-kg', label: 'Maund to KG' },
-  { slug: 'gaz-to-feet', label: 'Gaz to Feet' },
+  { slug: 'marla-to-sqft', label: 'Marla to Sqft', dimension: 'area' },
+  { slug: 'kanal-to-marla', label: 'Kanal to Marla', dimension: 'area' },
+  { slug: 'tola-to-gram', label: 'Tola to Gram', dimension: 'weight' },
+  { slug: 'seer-to-kg', label: 'Seer to KG', dimension: 'weight' },
+  { slug: 'maund-to-kg', label: 'Maund to KG', dimension: 'weight' },
+  { slug: 'gaz-to-feet', label: 'Gaz to Feet', dimension: 'length' },
 ] as const;
 
 export const PopularPakistaniConverters: React.FC<PopularPakistaniConvertersProps> = ({
   currentSlug,
+  currentDimension,
   navigate,
 }) => {
+  const filteredItems = currentDimension
+    ? POPULAR_PAKISTANI_CONVERTERS.filter((item) => item.dimension === currentDimension)
+    : [...POPULAR_PAKISTANI_CONVERTERS];
+
+  const hasNonCurrentMatch = filteredItems.some((item) => item.slug !== currentSlug);
+  if (filteredItems.length === 0 || !hasNonCurrentMatch) {
+    return null;
+  }
+
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     if (navigate) {
@@ -40,12 +51,12 @@ export const PopularPakistaniConverters: React.FC<PopularPakistaniConvertersProp
           Popular Pakistani Converters
         </h2>
         <p className="text-xs sm:text-sm text-[#1F2A44]/70 dark:text-slate-400">
-          Quick links to frequently used Pakistani land, gold, and weight calculators.
+          Quick links to frequently used Pakistani calculators in this category.
         </p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-        {POPULAR_PAKISTANI_CONVERTERS.map((item) => {
+        {filteredItems.map((item) => {
           const isCurrent = currentSlug === item.slug;
           return (
             <a

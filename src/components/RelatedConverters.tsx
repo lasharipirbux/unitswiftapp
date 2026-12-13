@@ -56,19 +56,27 @@ const CURATED_RELATED_SLUGS: Record<string, string[]> = {
   'kg-to-stone': ['stone-to-kg', 'pounds-to-stone', 'stone-to-pounds', 'kg-to-pounds', 'pounds-to-kg'],
   'stone-to-pounds': ['pounds-to-stone', 'stone-to-kg', 'kg-to-stone', 'pounds-to-kg', 'kg-to-pounds'],
   'pounds-to-stone': ['stone-to-pounds', 'kg-to-stone', 'stone-to-kg', 'pounds-to-kg', 'pounds-to-maund'],
-  'gaz-to-inches': ['inches-to-gaz', 'gaz-to-yards', 'yards-to-gaz', 'gaz-to-feet', 'gaz-to-meter'],
+  'gaz-to-inches': ['inches-to-gaz', 'gaz-to-yards', 'yards-to-gaz', 'gaz-to-feet', 'gaz-to-meter', 'meter-to-gaz'],
   'inches-to-gaz': ['gaz-to-inches', 'yards-to-gaz', 'gaz-to-yards', 'feet-to-gaz', 'yard-to-inch', 'yard-to-feet'],
   'gaz-to-yards': ['yards-to-gaz', 'gaz-to-inches', 'inches-to-gaz', 'gaz-to-feet', 'yard-to-cm', 'cm-to-yard'],
   'yards-to-gaz': ['gaz-to-yards', 'inches-to-gaz', 'gaz-to-inches', 'feet-to-gaz', 'cm-to-yard', 'yard-to-cm'],
-  'psi-to-bar': ['bar-to-psi', 'kg-to-pounds', 'pounds-to-kg', 'kmh-to-ms', 'ms-to-kmh'],
-  'bar-to-psi': ['psi-to-bar', 'pounds-to-kg', 'kg-to-pounds', 'ms-to-kmh', 'kmh-to-ms'],
+  'psi-to-bar': ['bar-to-psi'],
+  'bar-to-psi': ['psi-to-bar'],
   'tbsp-to-tsp': ['tsp-to-tbsp', 'tbsp-to-ml', 'tsp-to-ml', 'cup-to-ml', 'ml-to-cup'],
   'tsp-to-tbsp': ['tbsp-to-tsp', 'tsp-to-ml', 'tbsp-to-ml', 'cup-to-ml', 'ml-to-cup'],
 
-  // Closely related existing donor pages linking TO the 20 targets (<= 6 links each)
+  // Closely related existing donor pages linking TO low-link targets (<= 6 links each, strictly same dimension)
   'inch-to-cm': ['cm-to-inch', 'inch-to-feet', 'inch-to-mm', 'inch-to-meter', 'meter-to-inch', 'cm-to-feet'],
   'cm-to-inch': ['inch-to-cm', 'cm-to-feet', 'cm-to-meter', 'inch-to-meter', 'meter-to-inch', 'mm-to-cm'],
   'inch-to-feet': ['feet-to-inch', 'inch-to-cm', 'feet-to-meter', 'inch-to-meter', 'meter-to-inch', 'yard-to-inch'],
+  'yard-to-meter': ['meter-to-yard', 'yard-to-feet', 'feet-to-yard', 'yard-to-inch', 'yard-to-cm', 'feet-to-meter'],
+  'meter-to-yard': ['yard-to-meter', 'yard-to-feet', 'feet-to-yard', 'meter-to-feet', 'meter-to-gaz', 'gaz-to-meter'],
+  'yard-to-inch': ['inch-to-feet', 'feet-to-inch', 'yard-to-feet', 'feet-to-yard', 'inches-to-gaz', 'yard-to-meter'],
+  'meter-to-feet': ['feet-to-meter', 'meter-to-cm', 'meter-to-yard', 'meter-to-gaz', 'feet-to-yard', 'yard-to-feet'],
+  'meter-to-cm': ['cm-to-meter', 'meter-to-feet', 'meter-to-yard', 'meter-to-inch', 'meter-to-km', 'meter-to-gaz'],
+  'cm-to-mm': ['mm-to-cm', 'cm-to-inch', 'cm-to-feet', 'cm-to-meter', 'cm-to-yard', 'meter-to-cm'],
+  'miles-to-km': ['km-to-miles', 'miles-to-feet', 'miles-to-meter', 'km-to-meter', 'meter-to-km', 'feet-to-miles'],
+  'km-to-meter': ['meter-to-km', 'km-to-miles', 'km-to-feet', 'miles-to-meter', 'miles-to-km', 'feet-to-km'],
   'gaz-to-feet': ['feet-to-gaz', 'gaz-to-meter', 'gaz-to-inches', 'gaz-to-yards', 'inches-to-gaz', 'feet-to-meter'],
   'feet-to-gaz': ['gaz-to-feet', 'meter-to-gaz', 'inches-to-gaz', 'yards-to-gaz', 'gaz-to-yards', 'feet-to-yard'],
   'gaz-to-meter': ['meter-to-gaz', 'gaz-to-feet', 'gaz-to-inches', 'gaz-to-yards', 'yards-to-gaz', 'yard-to-meter'],
@@ -77,6 +85,17 @@ const CURATED_RELATED_SLUGS: Record<string, string[]> = {
   'gram-to-tola': ['tola-to-gram', 'gram-to-masha', 'gram-to-ratti', 'gram-to-carat', 'kg-to-tola', 'tola-to-carat'],
   'masha-to-gram': ['gram-to-masha', 'ratti-to-gram', 'gram-to-ratti', 'tola-to-gram', 'gram-to-tola', 'gram-to-carat'],
   'ratti-to-gram': ['gram-to-ratti', 'masha-to-gram', 'gram-to-masha', 'tola-to-gram', 'carat-to-gram', 'gram-to-carat'],
+  'carat-to-gram': ['gram-to-carat', 'tola-to-carat', 'carat-to-tola', 'gram-to-ratti', 'ratti-to-gram', 'tola-to-mg'],
+  'gram-to-carat': ['carat-to-gram', 'carat-to-tola', 'tola-to-carat', 'gram-to-masha', 'gram-to-ratti', 'tola-to-mg'],
+  'gram-to-kg': ['kg-to-gram', 'gram-to-mg', 'mg-to-gram', 'kg-to-mg', 'mg-to-kg', 'gram-to-ounce'],
+  'kg-to-gram': ['gram-to-kg', 'kg-to-mg', 'mg-to-kg', 'gram-to-mg', 'mg-to-gram', 'kg-to-pounds'],
+  'gram-to-ounce': ['ounce-to-gram', 'gram-to-mg', 'mg-to-gram', 'gram-to-kg', 'gram-to-pounds', 'gram-to-carat'],
+  'ounce-to-gram': ['gram-to-ounce', 'gram-to-mg', 'mg-to-gram', 'ounce-to-kg', 'ounce-to-pounds', 'gram-to-tola'],
+  'kg-to-ounce': ['ounce-to-kg', 'kg-to-gram', 'kg-to-pounds', 'kg-to-mg', 'kg-to-tola', 'kg-to-ton'],
+  'ounce-to-kg': ['kg-to-ounce', 'ounce-to-gram', 'ounce-to-pounds', 'tola-to-kg', 'mg-to-kg', 'ton-to-kg'],
+  'pounds-to-grams': ['gram-to-pounds', 'pounds-to-kg', 'pounds-to-ounce', 'ton-to-pounds', 'maund-to-pounds', 'pounds-to-maund'],
+  'gram-to-pounds': ['pounds-to-grams', 'gram-to-kg', 'gram-to-mg', 'mg-to-gram', 'tola-to-kg', 'kg-to-tola'],
+  'pounds-to-ounce': ['ounce-to-pounds', 'pounds-to-kg', 'pounds-to-grams', 'ton-to-pounds', 'kg-to-ton', 'pounds-to-stone'],
   'seer-to-kg': ['kg-to-seer', 'seer-to-grams', 'grams-to-seer', 'seer-to-pounds', 'maund-to-kg', 'kg-to-maund'],
   'kg-to-seer': ['seer-to-kg', 'grams-to-seer', 'seer-to-grams', 'kg-to-maund', 'pounds-to-seer', 'maund-to-kg'],
   'seer-to-pounds': ['pounds-to-seer', 'seer-to-kg', 'seer-to-grams', 'maund-to-pounds', 'pounds-to-maund', 'kg-to-pounds'],
@@ -87,15 +106,16 @@ const CURATED_RELATED_SLUGS: Record<string, string[]> = {
   'pounds-to-kg': ['kg-to-pounds', 'pounds-to-stone', 'stone-to-pounds', 'pounds-to-ounce', 'pounds-to-grams', 'kg-to-stone'],
   'ton-to-kg': ['kg-to-ton', 'ton-to-pounds', 'stone-to-kg', 'kg-to-stone', 'kg-to-pounds', 'pounds-to-kg'],
   'ton-to-pounds': ['ton-to-kg', 'kg-to-ton', 'stone-to-pounds', 'pounds-to-stone', 'maund-to-pounds', 'pounds-to-maund'],
-  'kmh-to-ms': ['ms-to-kmh', 'kmh-to-mph', 'ms-to-knots', 'psi-to-bar', 'bar-to-psi'],
-  'ms-to-kmh': ['kmh-to-ms', 'ms-to-knots', 'knots-to-kmh', 'psi-to-bar', 'bar-to-psi'],
-  'knots-to-kmh': ['ms-to-knots', 'kmh-to-ms', 'ms-to-kmh', 'psi-to-bar', 'bar-to-psi'],
+  'kmh-to-ms': ['ms-to-kmh', 'kmh-to-mph', 'mph-to-kmh', 'ms-to-knots', 'knots-to-kmh'],
+  'ms-to-kmh': ['kmh-to-ms', 'mph-to-kmh', 'kmh-to-mph', 'ms-to-knots', 'knots-to-kmh'],
+  'knots-to-kmh': ['ms-to-knots', 'kmh-to-ms', 'ms-to-kmh', 'mph-to-kmh', 'kmh-to-mph'],
   'tbsp-to-ml': ['tsp-to-ml', 'tbsp-to-tsp', 'tsp-to-tbsp', 'cup-to-ml', 'ml-to-cup'],
   'tsp-to-ml': ['tbsp-to-ml', 'tsp-to-tbsp', 'tbsp-to-tsp', 'cup-to-ml', 'ml-to-cup'],
   'cup-to-ml': ['ml-to-cup', 'tbsp-to-ml', 'tsp-to-ml', 'tbsp-to-tsp', 'tsp-to-tbsp'],
 };
 
 export function getRelatedConvertersForPage(currentConverter: ConverterPageConfig): ConverterPageConfig[] {
+  const currentDim = getDimensionKey(currentConverter);
   const curatedSlugs = CURATED_RELATED_SLUGS[currentConverter.slug];
   if (curatedSlugs && curatedSlugs.length > 0) {
     const bySlug = new Map(CONVERTERS.map((c) => [c.slug, c]));
@@ -104,7 +124,7 @@ export function getRelatedConvertersForPage(currentConverter: ConverterPageConfi
     for (const targetSlug of curatedSlugs) {
       if (seenCurated.has(targetSlug)) continue;
       const target = bySlug.get(targetSlug);
-      if (target) {
+      if (target && getDimensionKey(target) === currentDim) {
         seenCurated.add(targetSlug);
         uniqueCurated.push(target);
         if (uniqueCurated.length === 6) break;
@@ -113,10 +133,11 @@ export function getRelatedConvertersForPage(currentConverter: ConverterPageConfi
     return uniqueCurated;
   }
 
-  const currentDim = getDimensionKey(currentConverter);
   const reverseConverter = getReverseConverter(currentConverter);
 
-  const candidates = CONVERTERS.filter((c) => c.slug !== currentConverter.slug);
+  const candidates = CONVERTERS.filter(
+    (c) => c.slug !== currentConverter.slug && getDimensionKey(c) === currentDim
+  );
 
   const scored = candidates.map((c) => {
     let score = 0;
@@ -125,10 +146,6 @@ export function getRelatedConvertersForPage(currentConverter: ConverterPageConfi
     }
     if (c.category === currentConverter.category) {
       score += 10000;
-    }
-    const cDim = getDimensionKey(c);
-    if (cDim === currentDim) {
-      score += 1000;
     }
     const sharesUnit =
       c.fromUnitId === currentConverter.fromUnitId ||
