@@ -37,7 +37,11 @@ export function updatePageSEO({ title, description, path, noindex, breadcrumbs, 
   setMeta('meta[name="description"]', 'name', 'description', description);
   setMeta('meta[property="og:title"]', 'property', 'og:title', title);
   setMeta('meta[property="og:description"]', 'property', 'og:description', description);
-  setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  if (noindex) {
+    document.querySelector('meta[property="og:url"]')?.remove();
+  } else {
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  }
   setMeta('meta[property="og:image"]', 'property', 'og:image', DEFAULT_OG_IMAGE);
   setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
   setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
@@ -49,34 +53,42 @@ export function updatePageSEO({ title, description, path, noindex, breadcrumbs, 
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
   setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', DEFAULT_OG_IMAGE);
 
-  let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!canonicalLink) {
-    canonicalLink = document.createElement('link');
-    canonicalLink.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonicalLink);
+  const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (noindex) {
+    canonicalLink?.remove();
+  } else if (canonicalLink) {
+    canonicalLink.setAttribute('href', canonicalUrl);
+  } else {
+    const newCanonical = document.createElement('link');
+    newCanonical.setAttribute('rel', 'canonical');
+    newCanonical.setAttribute('href', canonicalUrl);
+    document.head.appendChild(newCanonical);
   }
-  canonicalLink.setAttribute('href', canonicalUrl);
 
   const schemaScript = document.getElementById('schema-jsonld');
   if (schemaScript) {
-    schemaScript.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: title,
-      url: canonicalUrl,
-      applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'All',
-      description,
-      author: {
-        '@type': 'Person',
-        name: 'Naseeb',
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-    });
+    if (noindex) {
+      schemaScript.textContent = '';
+    } else {
+      schemaScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: title,
+        url: canonicalUrl,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'All',
+        description,
+        author: {
+          '@type': 'Person',
+          name: 'Naseeb',
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      });
+    }
   }
 
   let breadcrumbScript = document.getElementById('breadcrumb-schema-jsonld') as HTMLScriptElement | null;
